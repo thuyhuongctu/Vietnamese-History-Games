@@ -58,6 +58,9 @@ phá cả lần cài; nhưng tệp ấy sẽ lặng lẽ không có khi mất m�
 **Sửa giao diện thì phải nhìn.** Mở bằng `python3 -m http.server 8000` ở gốc kho (bản 3D cần HTTP để tải ảnh). Xem
 ở màn hẹp 390 px và màn rộng, thử cả chạm lẫn bàn phím. Script không thấy được chữ tràn, nút nằm ngoài màn hình hay
 màn đen.
+Trợ lý Claude Code có thêm máy chủ Chrome DevTools (`.mcp.json`, ghim `chrome-devtools-mcp@1.14.0`, chạy ngầm,
+hồ sơ trình duyệt tạm, tắt gửi số liệu) để xem console, mạng, chụp màn và đo tốc độ trên Chrome thật; nó không
+thay cho việc thử trên máy thật.
 
 **Sửa chữ thì sửa cả hai thứ tiếng.** Trang cổng và các trang giới thiệu viết từng câu thành cặp
 `<span lang="en">` và `<span lang="vi">`; trong các trò chơi, chuỗi đi qua hàm `T(vi, en)`. Không có phép kiểm tự
