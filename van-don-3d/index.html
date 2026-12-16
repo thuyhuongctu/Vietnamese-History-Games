@@ -110,6 +110,8 @@
 :focus-visible{outline:3px solid #f2d48a;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}}
   .ov p.crNote,.overlay p.crNote{font-size:11px;opacity:.7;text-align:center;margin:10px 0 0}
+  /* Nút «Ẩn tuyết» (assets/portal/tuyet-roi.js): dưới hội thoại (9), lời nhắn (8) và các bảng .ov (20), trên cần gạt và nút hành động (6), để bảng mở ra thì che nút chứ nút không che bảng. */
+  .tuyet-an{z-index:7 !important}
 </style>
 </head>
 <body>
@@ -1246,5 +1248,6 @@ requestAnimationFrame(loop);
 // Cửa cho kiểm thử tự động
 window.__vd = { S, GOODS, NATIONS, CHUONG, places, player, setAvatar, buy, sell, giveTribute, build, doBo, arrive, depart, endRound, start, score, costOf, sellPrice, blocked, openDlg, closeDlg };
 </script>
+<script src="../assets/portal/tuyet-roi.js" defer data-vi-tri="trai" data-cach-day="160" data-dong="#btnSound, #btnHome"></script>
 </body>
 </html>
