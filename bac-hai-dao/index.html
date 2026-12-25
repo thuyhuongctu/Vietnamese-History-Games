@@ -282,7 +282,7 @@
     <div class="tabs">
       <button id="tabMarket" class="active" data-en="🧺 Market">🧺 Chợ cảng</button>
       <button id="tabShipyard" data-en="🔨 Shipyard">🔨 Xưởng tàu</button>
-      <button id="tabTavern" data-en="🍶 Tavern">🍶 Quán rượu</button>
+      <button id="tabTavern" data-en="🍵 Teahouse">🍵 Quán trà</button>
     </div>
     <div id="paneMarket"></div>
     <div id="paneShipyard" style="display:none"></div>
@@ -851,7 +851,7 @@ function renderPort(){
         <small style="color:#8fb0c4">${T('Hiện có','Now')} ${ship.crew}/${ship.maxCrew} ${T('người','sailors')}</small></span>
         <button class="small" onclick="hireCrew()"
           ${ship.crew>=ship.maxCrew||game.gold<hireCost?'disabled':''}>${hireCost} ${T('lượng','taels')}</button></div>
-      <div class="upg"><span>${T('🍶 Khao rượu cả bến (+2 uy danh)','🍶 Buy a round for the whole port (+2 renown)')}</span>
+      <div class="upg"><span>${T('🍵 Đãi trà cả bến (+2 uy danh)','🍵 Treat the whole port to tea (+2 renown)')}</span>
         <button class="small" onclick="treatTavern()" ${game.gold<200?'disabled':''}>200 ${T('lượng','taels')}</button></div>`;
   }
 }
@@ -898,7 +898,7 @@ window.hireCrew = function(){
 window.treatTavern = function(){
   if(game.gold<200) return;
   game.gold -= 200; game.rep += 2; sfx('coin');
-  rumor = T('🍻 «Thuyền trưởng hào phóng! Chúc người thuận buồm xuôi gió!»','🍻 «A generous captain! Fair winds to you!»');
+  rumor = T('🍵 «Thuyền trưởng hào phóng! Chúc người thuận buồm xuôi gió!»','🍵 «A generous captain! Fair winds to you!»');
   renderPort(); saveGame();
 };
 
@@ -1530,7 +1530,7 @@ function updateHUD(){
     ? T(`Bạn là VUA BẮC HẢI ĐẢO 👑 — tung hoành tự do (${game.killCount} trận thắng)`,`You are KING OF THE NORTHERN SEA ISLANDS 👑: roam freely (${game.killCount} victories)`)
     : game.bossSpawned
       ? T('Đánh bại <b>Trùm Hắc Giao</b> gần Bạch Long Vĩ (chấm đỏ trên bản đồ)!','Defeat the pirate lord <b>Hắc Giao</b> near Bạch Long Vĩ (red dot on the map)!')
-      : T(`Đạt <b>10 uy danh</b> để khiêu chiến trùm hải tặc (hiện: ${game.rep}) — đánh chìm giặc Tàu Ô hoặc khao rượu ở quán`,`Reach <b>10 renown</b> to challenge the pirate lord (now: ${game.rep}): sink Tàu Ô ships or buy rounds at the tavern`);
+      : T(`Đạt <b>10 uy danh</b> để khiêu chiến trùm hải tặc (hiện: ${game.rep}) — đánh chìm giặc Tàu Ô hoặc đãi trà ở quán`,`Reach <b>10 renown</b> to challenge the pirate lord (now: ${game.rep}): sink Tàu Ô ships or treat the port to tea at the teahouse`);
   $('hGoal').innerHTML = goal;
 
   // gợi ý cập bến
