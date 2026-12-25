@@ -15,7 +15,7 @@ không phụ thuộc thư viện ngoài).
 | Vùng biển hải tặc xa lạ | Vịnh Bắc Bộ với đảo đá vôi Hạ Long |
 | Tàu galleon | Thuyền buồm **cánh dơi** (ghe mành) |
 | Port Royal, Tortuga | **Vân Đồn**, Hòn Gai, Cát Bà, Quan Lạn, Cô Tô, Bạch Long Vĩ |
-| Rượu rum, thuốc lá, vàng | Muối, **nước mắm Cát Hải**, chè Thái Nguyên, gốm Chu Đậu, lụa, quế, ngọc trai Cô Tô, trầm hương |
+| Rương báu, vàng | Muối, **nước mắm Cát Hải**, chè Thái Nguyên, gốm Chu Đậu, lụa, quế, ngọc trai Cô Tô, trầm hương |
 | Hải tặc Râu Đen | Giặc **Tàu Ô** và trùm **Hắc Giao** |
 | Kraken, nàng tiên cá | **Rồng thiêng Hạ Long** hiện lên ban phước |
 | Doubloon | **Lượng** bạc |
@@ -54,7 +54,7 @@ Mỗi vai có màu buồm riêng để nhận diện trên biển.
 2. **Chiến đấu**: giặc Tàu Ô tuần tra khắp vịnh, đánh chìm chúng để lấy chiến lợi
    phẩm và **uy danh**. Chú ý hướng gió: xuôi gió chạy nhanh, ngược gió ì ạch.
 3. **Nâng cấp** ở xưởng tàu: thân gỗ lim (+máu), buồm lớn (+tốc độ), thêm nòng
-   thần công, mở rộng khoang hàng; mộ thủy thủ ở quán rượu để nạp đạn và vá tàu nhanh hơn.
+   thần công, mở rộng khoang hàng; mộ thủy thủ ở quán trà để nạp đạn và vá tàu nhanh hơn.
 4. **Bão biển**: khi bão nổi phải hạ buồm, căng buồm to trong bão sẽ vỡ tàu.
 5. **Rồng thiêng Hạ Long** thỉnh thoảng hiện lên giữa các đảo đá — chèo đến gần
    để được hồi máu, thuận buồm và cộng uy danh.

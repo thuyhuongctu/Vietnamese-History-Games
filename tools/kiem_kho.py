@@ -299,6 +299,29 @@ def kiem_rac(cau_hinh, cac_tep):
     return loi
 
 
+# Hồ sơ IARC trên Microsoft Store (25/12/2026) khai «không nhắc tới rượu, bia, thuốc lá». Lần đầu khai, một câu
+# «khao rượu ở quán» trong Bắc Hải Đảo đã đẩy mức tuổi ở Hàn Quốc lên 15+ và Đài Loan lên PG15, nên quán rượu
+# đổi thành quán trà. Phép kiểm này canh để chữ ấy không quay lại trong tệp người chơi tải về. «Tavern» chỉ bắt
+# khi viết hoa và đứng riêng (chữ hiện ra), vì mã còn giữ tên biến tabTavern, paneTavern, setTab('tavern').
+RUOU_THUOC = re.compile(r'rượu|thuốc lá|tobacco|\brum\b|\bwine\b|\bbeer\b|liquor|alcohol|(?-i:(?<![A-Za-z])Tavern)\b'
+                        r'|🍶|🍻|🍺|🍷|🥃|🍸|🍾|🚬', re.I)
+DUOI_PHUC_VU = ('.html', '.js', '.webmanifest', '.json')
+
+
+def kiem_ruou_thuoc(cau_hinh, cac_tep):
+    loi = []
+    dem = 0
+    for tep in cac_tep:
+        if bi_bo_qua(tep, cau_hinh) or not tep.endswith(DUOI_PHUC_VU) or '.min.' in tep:
+            continue
+        dem += 1
+        for so_dong, dong in enumerate(doc(tep).splitlines(), 1):
+            m = RUOU_THUOC.search(dong)
+            if m:
+                loi.append(f"{tep}:{so_dong}: nhắc tới «{m.group(0)}» (hồ sơ cửa hàng khai không có rượu, bia, thuốc lá)")
+    return f"{dem} tệp phục vụ người chơi", loi
+
+
 # ───────────────────────── chạy ─────────────────────────
 
 def main():
@@ -342,6 +365,9 @@ def main():
         bao('Tệp dữ liệu', tom_tat, loi)
 
     bao('Không có tệp rác', '', kiem_rac(cau_hinh, cac_tep))
+
+    tom_tat, loi = kiem_ruou_thuoc(cau_hinh, cac_tep)
+    bao('Không nhắc tới rượu, bia, thuốc lá', tom_tat, loi)
 
     print()
     if tong_loi:
