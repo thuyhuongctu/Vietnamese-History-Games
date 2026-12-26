@@ -221,6 +221,8 @@ modern browser. On Android, choose **Install** (or **Add to Home Screen**) to ge
 the full-screen offline application. On iOS, use Safari and choose
 **Share → Add to Home Screen**. A Google Play build (a Trusted Web Activity wrapping
 the same site) is in closed testing.
+On Windows, the same site can be installed as an app from
+[Microsoft Store](https://apps.microsoft.com/detail/9NG29ZK443DG).
 
 ### Requirements
 
@@ -287,7 +289,7 @@ listings is in [`HUONG-DAN-PHAT-HANH.md`](HUONG-DAN-PHAT-HANH.md) (in Vietnamese
 | Audio | Web Audio API for generated music and sound effects; four MP3 songs fetched on demand |
 | Application platform | Progressive Web App: manifest, service worker, shortcuts |
 | Persistence | Browser `localStorage`, device-local only |
-| Distribution | GitHub Pages; Trusted Web Activity build for Google Play; home-screen installation on iOS |
+| Distribution | GitHub Pages; [Windows app on Microsoft Store](https://apps.microsoft.com/detail/9NG29ZK443DG); Trusted Web Activity build for Google Play; home-screen installation on iOS |
 | Archiving | Each release is deposited in [Zenodo](https://doi.org/10.5281/zenodo.21850564) with a DOI |
 
 The project uses no build tooling and no content delivery networks. The two external
