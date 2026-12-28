@@ -198,8 +198,10 @@ function veSong(scene) {
       }
     },
   });
-  for (const bx of [26, W - 26]) {
-    scene.add.text(bx, 26, '🌴', { fontSize: '34px' }).setOrigin(0.5);
+  // Cây dừa đứng trên bờ, DƯỚI hàng điểm và giờ. Trước đây đặt ở (26, 26) nên đè đúng lên
+  // giỏ điểm bên trái và số giây bên phải (hai dòng chữ ấy nằm ở y 12–34).
+  for (const bx of [20, W - 20]) {
+    scene.add.text(bx, 72, '🌴', { fontSize: '34px' }).setOrigin(0.5);
   }
 }
 
