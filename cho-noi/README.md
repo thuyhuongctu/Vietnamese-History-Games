@@ -22,10 +22,9 @@ xuồng ba lá hứng cho đầy khoang trước khi tan chợ.
     Phần hình do **Google Gemini** sinh ra từ nhân vật đất sét của tác giả (tách nền bằng mã); ghi nhận gốc nằm ở
     `THIRD-PARTY.md` của kho ấy. Ở đây chỉ xếp lại lưới khung (5 cột thay vì 8) cho mỗi cạnh ảnh không quá 2048 px,
     rồi nén lại WebP chất lượng 90.
-  - Ghe thả hàng (`ghe-trai-cay.webp`) và ổ bánh mì (`banh-mi.webp`): ảnh tượng đất sét do tác giả tạo bằng mô hình
-    tạo ảnh từ lời nhắc, trên nền xanh lá (28/12/2026). Ở đây tách nền bằng mã, cắt sát và thu nhỏ.
-  - Sáu món nông sản và khúc gỗ trôi do mã vẽ: dựng bằng three.js rồi chụp lại bằng `../tools/ve-cho-noi-dat-set.html`,
-    không qua mô hình tạo ảnh.
+  - Ghe thả hàng (`ghe-trai-cay.webp`), sáu món nông sản, ổ bánh mì và khúc gỗ trôi: ảnh tượng đất sét do tác giả
+    tạo bằng mô hình tạo ảnh từ lời nhắc, trên nền xanh lá (28/12/2026). Tách nền bằng `../tools/tach-nen-xanh.py`,
+    cắt sát và thu nhỏ; ảnh nguồn không lưu trong kho.
   - Nền sông phù sa vẫn vẽ bằng `Graphics`; biểu tượng trong chữ (🧺 ⏱ 🏆 🌴…) vẫn là emoji.
 - Âm thanh ngũ cung (C–D–E–G–A) sinh bằng WebAudio, đồng bộ chất nhạc với
   Vân Đồn và Bắc Hải Đảo.

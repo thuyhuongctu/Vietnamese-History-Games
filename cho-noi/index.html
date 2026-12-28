@@ -84,10 +84,9 @@ nutNN.addEventListener('click', () => {
   try { localStorage.setItem('thd-lang', EN ? 'vi' : 'en'); } catch (e) {}
   const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href;
 });
-/* Hình đất nặn (28/12/2026, thay cho emoji): mỗi món là một ảnh WebP nền trong suốt trong assets/. Sáu món nông sản và gỗ trôi dựng
-   bằng three.js rồi chụp lại bằng ../tools/ve-cho-noi-dat-set.html; bánh mì và ghe là ảnh tác giả tạo bằng mô hình tạo ảnh, tách
-   nền xanh bằng mã. Emoji phụ thuộc phông của từng máy
-   (có máy hiện ô vuông); ảnh thì máy nào cũng như nhau. */
+/* Hình đất nặn (28/12/2026, thay cho emoji): mỗi món là một ảnh WebP nền trong suốt trong assets/. Cả tám món và ghe là ảnh tượng
+   đất sét tác giả tạo bằng mô hình tạo ảnh trên nền xanh lá, tách nền bằng ../tools/tach-nen-xanh.py. Bản đầu trong ngày do mã vẽ
+   bằng three.js, bị chê xấu nên thay. Emoji phụ thuộc phông của từng máy (có máy hiện ô vuông); ảnh thì máy nào cũng như nhau. */
 const NONG_SAN = [
   { hinh: 'dua', diem: 1 }, { hinh: 'chuoi', diem: 1 }, { hinh: 'dua-hau', diem: 2 },
   { hinh: 'xoai', diem: 2 }, { hinh: 'banh-mi', diem: 2 }, { hinh: 'khom', diem: 3 }, { hinh: 'lua', diem: 3 },
