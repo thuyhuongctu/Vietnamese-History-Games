@@ -84,11 +84,33 @@ nutNN.addEventListener('click', () => {
   try { localStorage.setItem('thd-lang', EN ? 'vi' : 'en'); } catch (e) {}
   const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href;
 });
+/* Hình đất nặn (28/12/2026, thay cho emoji): mỗi món là một ảnh WebP nền trong suốt trong assets/, dựng bằng three.js rồi chụp lại
+   bằng ../tools/ve-cho-noi-dat-set.html. Hình do mã vẽ, không qua mô hình tạo ảnh. Emoji phụ thuộc phông của từng máy
+   (có máy hiện ô vuông); ảnh thì máy nào cũng như nhau. */
 const NONG_SAN = [
-  { hinh: '🥥', diem: 1 }, { hinh: '🍌', diem: 1 }, { hinh: '🍉', diem: 2 },
-  { hinh: '🥭', diem: 2 }, { hinh: '🍍', diem: 3 }, { hinh: '🌾', diem: 3 },
+  { hinh: 'dua', diem: 1 }, { hinh: 'chuoi', diem: 1 }, { hinh: 'dua-hau', diem: 2 },
+  { hinh: 'xoai', diem: 2 }, { hinh: 'khom', diem: 3 }, { hinh: 'lua', diem: 3 },
 ];
-const GO_TROI = '🪵';
+const GO_TROI = 'go-troi';
+const HINH = ['xuong-a', 'xuong-b', 'ghe-bau', 'dua', 'chuoi', 'dua-hau', 'xoai', 'khom', 'lua', 'go-troi'];
+// Ảnh nào không tải được (mất mạng mà bộ nhớ đệm thiếu tệp, máy cũ không đọc WebP) thì lùi về emoji như trước ngày 28/12/2026.
+// Không có đường lui này thì Phaser vẽ cùng một ô vuông cho mọi món: người chơi không phân biệt được nông sản với gỗ trôi.
+const EMOJI = { 'xuong-a': '🛶', 'xuong-b': '🛶', 'ghe-bau': '⛵', dua: '🥥', chuoi: '🍌', 'dua-hau': '🍉', xoai: '🥭', khom: '🍍', lua: '🌾', 'go-troi': '🪵' };
+// đặt ảnh theo bề ngang mong muốn (px trong khung 480×720), giữ tỉ lệ
+function hinh(scene, x, y, ten, rong) {
+  if (!scene.textures.exists(ten)) return scene.add.text(x, y, EMOJI[ten], { fontSize: `${Math.round(Math.min(rong, 84) * 0.8)}px` }).setOrigin(0.5);
+  const a = scene.add.image(x, y, ten).setOrigin(0.5);
+  a.setScale(rong / a.width);
+  return a;
+}
+// một hàng gồm ảnh và chữ xen nhau, canh giữa theo bề ngang: phan = [{ anh, rong }] hoặc [{ chu }]
+function hangHinhChu(scene, y, phan, kieu) {
+  const vat = phan.map((p) => (p.anh ? hinh(scene, 0, y, p.anh, p.rong) : scene.add.text(0, y, p.chu, kieu).setOrigin(0.5)));
+  const KHE = 6, tong = vat.reduce((t, v) => t + v.displayWidth, 0) + KHE * (vat.length - 1);
+  let x = (W - tong) / 2;
+  for (const v of vat) { v.x = x + v.displayWidth / 2; x += v.displayWidth + KHE; }
+  return vat;
+}
 const PHIEN_CHO_GIAY = 90;
 const KHOA_KY_LUC = 'thd_chonoi_best';
 
@@ -144,6 +166,7 @@ function veSong(scene) {
 /* =============== MÀN MỞ ĐẦU =============== */
 class ManMoDau extends Phaser.Scene {
   constructor() { super('modau'); }
+  preload() { for (const ten of HINH) this.load.image(ten, `assets/${ten}.webp`); }
   create() {
     veSong(this);
     this.add.text(W / 2, 128, T('CHỢ NỔI', 'FLOATING MARKET'), {
@@ -152,26 +175,25 @@ class ManMoDau extends Phaser.Scene {
     this.add.text(W / 2, 176, T('Phiên chợ trên sông · Đất Phương Nam', 'A market day on the river · the southern frontier'), {
       fontFamily: '"Segoe UI", system-ui, sans-serif', fontSize: EN ? '14.5px' : '16px', color: '#9ec5ab', fontStyle: 'italic',
     }).setOrigin(0.5);
-    this.add.text(W / 2, 300, '🛶', { fontSize: '84px' }).setOrigin(0.5);
-    const luat = (EN ? [
-      'The trading junk drops produce: paddle over to catch it.',
-      '🥥 🍌 +1 · 🍉 🥭 +2 · 🍍 🌾 +3',
-      '🪵 driftwood: −5 points and a soaked boat!',
-      '',
-      '⬅️ ➡️ arrow keys or A / D, or drag / tap',
-      `The market lasts ${PHIEN_CHO_GIAY} seconds.`,
-    ] : [
-      'Ghe bầu thả hàng — chèo xuồng tới hứng:',
-      '🥥 🍌 +1 · 🍉 🥭 +2 · 🍍 🌾 +3',
-      '🪵 gỗ trôi: −5 điểm, ướt cả xuồng!',
-      '',
-      '⬅️ ➡️ phím mũi tên hoặc A / D · hoặc rê / chạm màn hình',
-      `Phiên chợ dài ${PHIEN_CHO_GIAY} giây.`,
-    ]).join('\n');
-    this.add.text(W / 2, 430, luat, {
+    hinh(this, W / 2, 268, 'xuong-a', 190);
+    const kieuLuat = {
       fontSize: EN ? '15px' : '16.5px', color: '#f2e8d5', align: 'center', lineSpacing: 9,
       fontFamily: '"Segoe UI", system-ui, sans-serif', wordWrap: { width: 430 },
-    }).setOrigin(0.5);
+    };
+    this.add.text(W / 2, 357, T('Ghe bầu thả hàng — chèo xuồng tới hứng:', 'The trading junk drops produce: paddle over to catch it.'), kieuLuat).setOrigin(0.5);
+    // bảng điểm của từng món: ảnh món hàng đứng cạnh số điểm
+    hangHinhChu(this, 392, [
+      { anh: 'dua', rong: 30 }, { anh: 'chuoi', rong: 30 }, { chu: '+1  ·' },
+      { anh: 'dua-hau', rong: 30 }, { anh: 'xoai', rong: 30 }, { chu: '+2  ·' },
+      { anh: 'khom', rong: 26 }, { anh: 'lua', rong: 26 }, { chu: '+3' },
+    ], kieuLuat);
+    hangHinhChu(this, 428, [
+      { anh: 'go-troi', rong: 46 }, { chu: T('gỗ trôi: −5 điểm, ướt cả xuồng!', 'driftwood: −5 points and a soaked boat!') },
+    ], kieuLuat);
+    this.add.text(W / 2, 487, [
+      T('⬅️ ➡️ phím mũi tên hoặc A / D · hoặc rê / chạm màn hình', '⬅️ ➡️ arrow keys or A / D, or drag / tap'),
+      T(`Phiên chợ dài ${PHIEN_CHO_GIAY} giây.`, `The market lasts ${PHIEN_CHO_GIAY} seconds.`),
+    ].join('\n'), kieuLuat).setOrigin(0.5);
     const ky_luc = Number(localStorage.getItem(KHOA_KY_LUC) || 0);
     if (ky_luc > 0) {
       this.add.text(W / 2, 540, T(`🏆 Kỷ lục của bạn: ${ky_luc} điểm`, `🏆 Your best: ${ky_luc} points`), {
@@ -200,14 +222,20 @@ class ManChoi extends Phaser.Scene {
     this.tocDoRoi = 150;
 
     // ghe bầu chạy ngang phía trên
-    this.ghe = this.add.text(W / 2, 96, '⛵', { fontSize: '58px' }).setOrigin(0.5);
+    this.ghe = hinh(this, W / 2, 88, 'ghe-bau', 132);
     this.gheHuong = 1;
 
     // xuồng ba lá của người chơi
     this.xuong = this.physics.add.sprite(W / 2, H - 74, null).setVisible(false);
     this.xuong.body.setSize(104, 40);
     this.xuong.setCollideWorldBounds(true);
-    this.xuongHinh = this.add.text(0, 0, '🛶', { fontSize: '64px' }).setOrigin(0.5);
+    this.xuongHinh = hinh(this, 0, 0, 'xuong-a', 132);
+    // hai khung chèo đổi nhau; người chọn «giảm chuyển động» thì xuồng đứng yên một khung
+    if (!GIAM_CHUYEN_DONG && this.textures.exists('xuong-a') && this.textures.exists('xuong-b')) {
+      this.time.addEvent({ delay: 320, loop: true, callback: () => {
+        this.xuongHinh.setTexture(this.xuongHinh.texture.key === 'xuong-a' ? 'xuong-b' : 'xuong-a');
+      } });
+    }
 
     this.hang = this.physics.add.group();
     this.physics.add.overlap(this.xuong, this.hang, (x, mon) => this.hung(mon));
@@ -249,11 +277,13 @@ class ManChoi extends Phaser.Scene {
     const mon = laGo
       ? { hinh: GO_TROI, diem: -5 }
       : NONG_SAN[Math.floor(Math.random() * NONG_SAN.length)];
-    const chu = this.add.text(this.ghe.x, this.ghe.y + 30, mon.hinh, { fontSize: '40px' }).setOrigin(0.5);
+    const chu = hinh(this, this.ghe.x, this.ghe.y + 38, mon.hinh, laGo ? 62 : 44);
     // thêm vào nhóm TRƯỚC rồi mới đặt vận tốc — nhóm vật lý enable lại body khi add
     this.hang.add(chu);
     chu.body.setVelocityY(this.tocDoRoi + Math.random() * 60);
-    chu.body.setSize(40, 40);
+    // vùng va chạm vẫn 40×40 px trên màn như thời emoji. setSize tính theo điểm ảnh GỐC rồi mới nhân tỉ lệ,
+    // nên phải chia cho tỉ lệ; để nguyên (40, 40) thì vùng va chạm chỉ còn khoảng 12 px.
+    chu.body.setSize(40 / chu.scaleX, 40 / chu.scaleY);
     chu.setData('diem', mon.diem);
   }
 
@@ -277,13 +307,14 @@ class ManChoi extends Phaser.Scene {
     // ghe bầu lượn qua lại
     this.ghe.x += this.gheHuong * 2.1;
     if (this.ghe.x > W - 70 || this.ghe.x < 70) this.gheHuong *= -1;
-    this.ghe.setFlipX(this.gheHuong < 0);
+    // ảnh ghe bầu vẽ mũi (có mắt ghe) quay sang TRÁI, nên lật khi đi sang phải; để như thời emoji (lật khi đi trái) thì ghe chạy giật lùi
+    this.ghe.setFlipX(this.gheHuong > 0);
 
     // điều khiển xuồng bằng phím
     if (this.phim.left.isDown || this.phimAD.A.isDown) this.xuong.setVelocityX(-330);
     else if (this.phim.right.isDown || this.phimAD.D.isDown) this.xuong.setVelocityX(330);
     else this.xuong.setVelocityX(0);
-    this.xuongHinh.setPosition(this.xuong.x, this.xuong.y);
+    this.xuongHinh.setPosition(this.xuong.x, this.xuong.y - 14);
 
     // dọn món đã rơi quá đáy
     this.hang.children.each((c) => { if (c.y > H + 40) c.destroy(); });
