@@ -16,5 +16,7 @@ Từ 28/12/2026 trang cổng không còn dùng `cho-noi-v2.webp`: ảnh bìa Ch�
 cây, khóm, xoài, chuối, gỗ trôi, Hương chèo xuồng) trên nền sông vẽ bằng Pillow, cho bìa và
 game cùng một hình. Tệp `cho-noi-v2.webp` và cảnh `?canh=cho-noi` giữ lại làm tư liệu.
 
-Ảnh chụp màn hình game cũ (`bac-hai-dao-3d.webp`, `cho-noi.webp`) vẫn giữ nguyên và còn
-dùng ở thư viện ảnh của trang giới thiệu.
+Ảnh chụp màn hình game cũ `bac-hai-dao-3d.webp` vẫn giữ nguyên và còn dùng ở thư viện ảnh của
+trang giới thiệu. Ảnh `cho-noi.webp` (bản emoji) cũng giữ nguyên nhưng không còn trang nào dùng:
+từ 28/12/2026 trang giới thiệu Chợ Nổi dùng `cho-noi-man-dau-v2.webp`, chụp lại màn mở đầu ở
+1280 × 800 sau khi game chuyển sang tượng đất sét.

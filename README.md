@@ -91,7 +91,7 @@ web. It is free to play and to teach with, but it is not open-source software: s
 </tr>
 <tr>
 <td><img src="docs/screenshots/bac-hai-dao-3d.jpg" alt="Third-person view behind a junk sailing among limestone islands in 3D"></td>
-<td><img src="docs/screenshots/cho-noi.png" alt="Chợ Nổi title screen showing the sampan and the scoring rules"></td>
+<td><img src="docs/screenshots/cho-noi-v2.png" alt="Chợ Nổi title screen showing Hương in her sampan and the scoring rules"></td>
 </tr>
 <tr>
 <td><b>Bắc Hải Đảo 3D (1780)</b>: the same world under a chase camera, with limestone karsts, sea surface and weather in three dimensions.</td>
