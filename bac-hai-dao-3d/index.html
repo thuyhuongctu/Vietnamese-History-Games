@@ -148,7 +148,7 @@
     <div>⚓ <span data-en="Crew">Thủy thủ</span>: <b id="hCrew">0</b> &nbsp; 📦 <span data-en="Hold">Khoang</span>: <b id="hCargo">0/40</b></div>
   </div>
   <div class="hudbox" id="windbox">
-    <div>🌬️ <span data-en="Wind">Gió</span>: <b id="hWind">—</b></div>
+    <div>🌬️ <span data-en="Wind">Gió</span>: <b id="hWind">…</b></div>
     <div>⛵ <span data-en="Sail">Buồm</span>: <b id="hSail">0</b>/3 &nbsp; 🚤 <span id="hSpd">0</span> <span data-en="knots">hải lý</span></div>
     <div id="hWeather">☀️ Trời quang</div>
   </div>
@@ -174,10 +174,10 @@
   <div class="panel" style="text-align:center">
     <div id="startArt">🏴‍☠️⛵🐉</div>
     <h1>BẮC HẢI ĐẢO 3D</h1>
-    <p class="sub" data-en="Pirates of the Gulf of Tonkin: the 3D edition">Hải tặc Vịnh Bắc Bộ — bản đồ họa 3D</p>
+    <p class="sub" data-en="Pirates of the Gulf of Tonkin: the 3D edition">Hải tặc Vịnh Bắc Bộ: bản đồ họa 3D</p>
     <p style="text-align:left" data-en="In 1780 the Gulf of Tonkin is in turmoil. &lt;b&gt;Tàu Ô&lt;/b&gt; pirates prey on every trade route and the port of &lt;b&gt;Vân Đồn&lt;/b&gt; cries for help. You, a young captain on a &lt;b&gt;bat-wing&lt;/b&gt; junk, will brave the storms, trade fish sauce, silk, agarwood and pearls among the limestone islands of Hạ Long, sink Tàu Ô warships and one day face the pirate lord &lt;b&gt;Hắc Giao&lt;/b&gt; at Bạch Long Vĩ.">Năm 1780, vịnh Bắc Bộ dậy sóng. Giặc biển <b>Tàu Ô</b> hoành hành
-    khắp các tuyến hàng, thương cảng <b>Vân Đồn</b> kêu cứu. Bạn — thuyền trưởng trẻ
-    trên chiếc thuyền buồm <b>cánh dơi</b> — sẽ vượt bão giông, buôn nước mắm, lụa tơ tằm,
+    khắp các tuyến hàng, thương cảng <b>Vân Đồn</b> kêu cứu. Bạn, thuyền trưởng trẻ
+    trên chiếc thuyền buồm <b>cánh dơi</b>, sẽ vượt bão giông, buôn nước mắm, lụa tơ tằm,
     trầm hương và ngọc trai giữa các đảo đá vôi Hạ Long, đánh chìm chiến thuyền Tàu Ô,
     và một ngày kia đối mặt trùm hải tặc <b>Hắc Giao</b> ở Bạch Long Vĩ.</p>
     <p style="text-align:left" data-en="Legend has it that whoever receives the blessing of the &lt;b&gt;Sacred Dragon of Hạ Long&lt;/b&gt; will become &lt;b&gt;King of the Northern Sea Islands&lt;/b&gt;…">Tương truyền, ai được <b>Rồng thiêng Hạ Long</b> hiện lên ban phước,
@@ -266,7 +266,7 @@
 <div class="overlay" id="charOverlay">
   <div class="panel" style="max-width:880px">
     <h2 data-en="🏴‍☠️ Choose your captain">🏴‍☠️ Chọn thuyền trưởng</h2>
-    <p class="sub" data-en="Each role has its own strength: pick the one that suits your play style">Mỗi vai một sở trường — chọn đúng lối chơi của bạn</p>
+    <p class="sub" data-en="Each role has its own strength: pick the one that suits your play style">Mỗi vai một sở trường: chọn đúng lối chơi của bạn</p>
     <div class="chargrid" id="charGrid"></div>
   </div>
 </div>
@@ -331,7 +331,7 @@ const NUM = n => n.toLocaleString(EN ? 'en-US' : 'vi-VN');
     const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href;
   });
   // Đầu trang viết sẵn tiếng Anh (ngôn ngữ mặc định); chọn tiếng Việt thì đổi tiêu đề thẻ
-  if (!EN) { d.title = 'Bắc Hải Đảo 3D — Hải Tặc Vịnh Bắc Bộ'; return; }
+  if (!EN) { d.title = 'Bắc Hải Đảo 3D: Hải Tặc Vịnh Bắc Bộ'; return; }
   for (const el of d.querySelectorAll('[data-en]')) {
     el.innerHTML = el.dataset.en;
     // Nhãn tiếng Anh nằm trong khối lời tiếng Việt (lang="vi") thì tự khai lang="en" cho trình đọc màn hình
@@ -544,7 +544,7 @@ const GOODS = [
 
 const PORTS = [
   { id:'vandon', name:'Vân Đồn', x:1400, y:500, r:120,
-    desc:T('Thương cảng cổ sầm uất nhất Đại Việt — thuyền buôn phương Bắc, phương Nam tấp nập.','The busiest old trading port of Đại Việt, crowded with ships from north and south.'),
+    desc:T('Thương cảng cổ sầm uất nhất Đại Việt, thuyền buôn phương Bắc, phương Nam tấp nập.','The busiest old trading port of Đại Việt, crowded with ships from north and south.'),
     mult:{ muoi:0.6, gom:0.7, tram:1.6, ngoctrai:1.4 } },
   { id:'hongai', name:'Hòn Gai', x:520, y:660, r:100,
     desc:T('Bến than ven bờ, cửa ngõ hàng hóa từ đất liền ra vịnh.','A coal landing on the shore, the gateway for goods from the mainland to the bay.'),
@@ -559,7 +559,7 @@ const PORTS = [
     desc:T('Quần đảo xa bờ, ngư trường ngọc trai quý giá.','A far-off archipelago with precious pearl beds.'),
     mult:{ ngoctrai:0.6, mam:1.4, que:1.3, gom:1.25 } },
   { id:'bachlongvi', name:'Bạch Long Vĩ', x:3480, y:2320, r:95,
-    desc:T('"Đuôi rồng trắng" — đảo tiền tiêu giữa khơi xa, hang ổ của giặc Tàu Ô.','"White Dragon Tail": an outpost island far out at sea, lair of the Tàu Ô pirates.'),
+    desc:T('"Đuôi rồng trắng": đảo tiền tiêu giữa khơi xa, hang ổ của giặc Tàu Ô.','"White Dragon Tail": an outpost island far out at sea, lair of the Tàu Ô pirates.'),
     mult:{ che:1.5, gom:1.45, lua:1.35, ngoctrai:0.85 } },
 ];
 
@@ -596,7 +596,7 @@ const CHARACTERS = [
     perk:{ extraGuns:1, reloadMul:0.7 } },
   { id:'vandon', face:'../bac-hai-dao/assets/mat-lai-buon-tran-van-don.jpg', img:'../bac-hai-dao/assets/lai-buon-tran-van-don-v2.jpg', img2:'../bac-hai-dao/assets/lai-buon-tran-van-don-v2.jpg',
     name:T('Lái buôn Trần Vân Đồn','Trader Trần of Vân Đồn'), alias:T('Thần Toán Bến Cổ','Wizard of the Old Port'), sail:'#c9861f',
-    desc:T('Tay bàn tính trứ danh đất bến cổ — thuộc lòng giá cả mọi thương cảng, mặc cả sắc như dao cau.','The famous abacus of the old port: knows the price of everything in every harbour and haggles like a razor.'),
+    desc:T('Tay bàn tính trứ danh đất bến cổ: thuộc lòng giá cả mọi thương cảng, mặc cả sắc như dao cau.','The famous abacus of the old port: knows the price of everything in every harbour and haggles like a razor.'),
     perkDesc:T('💰 Mua rẻ 10%, bán đắt 10% · 📦 +20 khoang hàng','💰 Buys 10% cheaper, sells 10% dearer · 📦 +20 hold'),
     perk:{ buyMul:0.9, sellMul:1.1, extraCap:20 } },
   { id:'haiau', face:'../bac-hai-dao/assets/mat-kiem-khach-hai-au.jpg', img:'../bac-hai-dao/assets/kiem-khach-hai-au-v2.jpg', img2:'../bac-hai-dao/assets/kiem-khach-hai-au-v2.jpg',
@@ -1156,7 +1156,7 @@ function showEnd(win){
     $('endTitle').textContent = T('VUA BẮC HẢI ĐẢO!','KING OF THE NORTHERN SEA ISLANDS!');
     $('endText').innerHTML = T(`Trùm <b>Hắc Giao</b> cùng hạm đội Tàu Ô đã chìm xuống đáy vịnh.
       Từ Vân Đồn đến Bạch Long Vĩ, mọi bến cảng đều truyền tụng danh ${capName}.
-      Rồng thiêng Hạ Long cúi đầu — bạn chính thức là <b>Vua Bắc Hải Đảo</b>!<br><br>
+      Rồng thiêng Hạ Long cúi đầu: bạn chính thức là <b>Vua Bắc Hải Đảo</b>!<br><br>
       💰 Tài sản: <b>${NUM(game.gold)}</b> lượng ·
       ⭐ Uy danh: <b>${game.rep}</b> · ⚔️ Chiến thắng: <b>${game.killCount}</b> trận`,
       `The pirate lord <b>Hắc Giao</b> and the Tàu Ô fleet lie at the bottom of the bay.
@@ -1170,7 +1170,7 @@ function showEnd(win){
     $('endTitle').textContent = T('TÀU CHÌM!','SHIPWRECKED!');
     $('endText').innerHTML = T(`Con thuyền cánh dơi gãy cột buồm giữa sóng dữ…
       May thay dân chài Vân Đồn vớt được bạn. Mất một nửa số bạc,
-      nhưng chí lớn chưa chìm — làm lại từ đầu ở bến Vân Đồn!`,
+      nhưng chí lớn chưa chìm, làm lại từ đầu ở bến Vân Đồn!`,
       `Your bat-wing junk loses its mast in the raging sea…
       Luckily, fishermen from Vân Đồn pull you out. You lose half your silver,
       but your ambition has not sunk: start again from the port of Vân Đồn!`);
@@ -1213,7 +1213,7 @@ window.chooseChar = function(id){
   if(p.extraCrew){ ship.crew += p.extraCrew; ship.maxCrew += p.extraCrew; }
   if(p.extraCap){ ship.capacity += p.extraCap; }
   startGame(true);
-  toast(T(`🏴‍☠️ ${game.captain.name} — «${game.captain.alias}» nhận quyền chỉ huy!`,`🏴‍☠️ ${game.captain.name}, «${game.captain.alias}», takes command!`), 4000);
+  toast(T(`🏴‍☠️ ${game.captain.name} «${game.captain.alias}» nhận quyền chỉ huy!`,`🏴‍☠️ ${game.captain.name}, «${game.captain.alias}», takes command!`), 4000);
 };
 
 function startGame(fresh){
@@ -1573,10 +1573,10 @@ function updateHUD(){
   $('hWeather').innerHTML = game.weather==='storm' ? T('⛈️ <b style="color:#ff8f7a">BÃO!</b>','⛈️ <b style="color:#ff8f7a">STORM!</b>')
     : (game.blessT>0 ? T('🐉 Phước Rồng thiêng','🐉 Dragon&#39;s blessing') : T('☀️ Trời quang','☀️ Clear skies'));
   const goal = game.bossDead
-    ? T(`Bạn là VUA BẮC HẢI ĐẢO 👑 — tung hoành tự do (${game.killCount} trận thắng)`,`You are KING OF THE NORTHERN SEA ISLANDS 👑: roam freely (${game.killCount} victories)`)
+    ? T(`Bạn là VUA BẮC HẢI ĐẢO 👑: tung hoành tự do (${game.killCount} trận thắng)`,`You are KING OF THE NORTHERN SEA ISLANDS 👑: roam freely (${game.killCount} victories)`)
     : game.bossSpawned
       ? T('Đánh bại <b>Trùm Hắc Giao</b> gần Bạch Long Vĩ (chấm đỏ trên bản đồ)!','Defeat the pirate lord <b>Hắc Giao</b> near Bạch Long Vĩ (red dot on the map)!')
-      : T(`Đạt <b>10 uy danh</b> để khiêu chiến trùm hải tặc (hiện: ${game.rep}) — đánh chìm giặc Tàu Ô hoặc đãi trà ở quán`,`Reach <b>10 renown</b> to challenge the pirate lord (now: ${game.rep}): sink Tàu Ô ships or treat the port to tea at the teahouse`);
+      : T(`Đạt <b>10 uy danh</b> để khiêu chiến trùm hải tặc (hiện: ${game.rep}): đánh chìm giặc Tàu Ô hoặc đãi trà ở quán`,`Reach <b>10 renown</b> to challenge the pirate lord (now: ${game.rep}): sink Tàu Ô ships or treat the port to tea at the teahouse`);
   $('hGoal').innerHTML = goal;
 
   // gợi ý cập bến

@@ -311,7 +311,7 @@
       địa phương»</i>.</p>
       <p>Khanh là viên quan được triều đình giao trọng trách ấy. Từ một bãi cát ven vịnh,
       hãy dựng <b>cầu tàu</b> đón thương thuyền bốn phương, mở <b>lò gốm</b>,
-      <b>xưởng lụa</b>, <b>bến mò ngọc trai</b> — thu thuế cho quốc khố, tích danh vọng
+      <b>xưởng lụa</b>, <b>bến mò ngọc trai</b>, thu thuế cho quốc khố, tích danh vọng
       để Vân Đồn xưng danh <b class="son">Đệ Nhất Thương Cảng Đại Việt</b>.</p>
       </div>
       <template id="introTxtEn">
@@ -327,7 +327,7 @@
         <button id="btnStart" data-en="🏗️ Accept the charge and build">🏗️ Nhận mệnh, dựng bến</button>
         <button id="btnCont" class="ghost" style="display:none" data-en="Continue saved game">Chơi tiếp ván cũ</button></p>
       <p style="text-align:center;margin-top:4px">
-        <button id="btn1288" class="ghost" data-en="⚔️ 1288 challenge: the Battle of Vân Đồn">⚔️ Thử thách 1288 — Trận Vân Đồn</button>
+        <button id="btn1288" class="ghost" data-en="⚔️ 1288 challenge: the Battle of Vân Đồn">⚔️ Thử thách 1288: Trận Vân Đồn</button>
         <button id="btnLang" type="button" class="ghost" lang="en">English</button></p>
     </div>
     <div class="songly"></div>
@@ -378,7 +378,7 @@ const NUM = n => n.toLocaleString(EN ? 'en-US' : 'vi-VN');
     const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href;
   });
   // Đầu trang viết sẵn tiếng Anh (ngôn ngữ mặc định); chọn tiếng Việt thì đổi tiêu đề thẻ
-  if (!EN) { d.title = 'Vân Đồn — Đệ Nhất Thương Cảng'; return; }
+  if (!EN) { d.title = 'Vân Đồn: Đệ Nhất Thương Cảng'; return; }
   for (const el of d.querySelectorAll('[data-en]')) el.innerHTML = el.dataset.en;
   for (const el of d.querySelectorAll('[data-en-title]')) el.title = el.dataset.enTitle;
   for (const el of d.querySelectorAll('[data-en-aria-label]')) el.setAttribute('aria-label', el.dataset.enAriaLabel);
@@ -524,7 +524,7 @@ const LEVELS = [
   { rep:120, name:T('Trấn Vân Đồn','Vân Đồn Garrison'),     title:T('TRẤN VÂN ĐỒN','THE GARRISON OF VÂN ĐỒN'),
     text:T('Danh tiếng bến cảng vang tới kinh sư. Vua thăng Vân Đồn làm <b>Trấn</b>, ban thưởng <b>600 quan</b>. Khanh được mở <b>Bến mò ngọc trai</b>, <b>Trạm trầm hương</b> và <b>Vọng lâu thủy binh</b>.','The port&#39;s fame reaches the capital. The king raises Vân Đồn to a <b>garrison</b> and grants <b>600 strings of cash</b>. You may now open the <b>Pearl-diving landing</b>, the <b>Agarwood station</b> and the <b>Naval watchtower</b>.'), reward:600 },
   { rep:300, name:T('Đệ Nhất Thương Cảng','First Trading Port'), title:T('ĐỆ NHẤT THƯƠNG CẢNG ĐẠI VIỆT','THE FIRST TRADING PORT OF ĐẠI VIỆT'),
-    text:T('Rồng thiêng hiện trên mây. Thuyền buôn mười phương nối đuôi vào vịnh — <b>Vân Đồn</b> nay là thương cảng phồn thịnh bậc nhất Đại Việt, tên tuổi khanh lưu vào quốc sử. Triều đình ban thưởng <b>1500 quan</b>. Bến cảng vẫn trong tay khanh — hãy tiếp tục cho thời huy hoàng kéo dài mãi!','A sacred dragon appears in the clouds. Ships from every land queue into the bay: <b>Vân Đồn</b> is now the most prosperous port in Đại Việt, and your name enters the national history. The court grants <b>1500 strings of cash</b>. The port is still yours: keep its golden age going!'), reward:1500 },
+    text:T('Rồng thiêng hiện trên mây. Thuyền buôn mười phương nối đuôi vào vịnh: <b>Vân Đồn</b> nay là thương cảng phồn thịnh bậc nhất Đại Việt, tên tuổi khanh lưu vào quốc sử. Triều đình ban thưởng <b>1500 quan</b>. Bến cảng vẫn trong tay khanh, hãy tiếp tục cho thời huy hoàng kéo dài mãi!','A sacred dragon appears in the clouds. Ships from every land queue into the bay: <b>Vân Đồn</b> is now the most prosperous port in Đại Việt, and your name enters the national history. The court grants <b>1500 strings of cash</b>. The port is still yours: keep its golden age going!'), reward:1500 },
 ];
 
 // ---------- Công trình ----------
@@ -728,7 +728,7 @@ function updateEvents(dt){
     if(countB('vong')>0){
       const gain=4+4*sumLvl('vong');
       game.rep+=gain; game.guardN++; sfx('gong'); checkLevel();
-      toast(T(`🗼 Vọng lâu phát hiện <b>giặc biển</b>! Thủy binh đẩy lui — <b>+${gain} danh vọng</b>.`,`🗼 The watchtower spots <b>pirates</b>! The navy drives them off: <b>+${gain} prestige</b>.`),4200);
+      toast(T(`🗼 Vọng lâu phát hiện <b>giặc biển</b>! Thủy binh đẩy lui: <b>+${gain} danh vọng</b>.`,`🗼 The watchtower spots <b>pirates</b>! The navy drives them off: <b>+${gain} prestige</b>.`),4200);
     } else {
       const loss=Math.min(game.gold, Math.max(30, Math.round(game.gold*0.15)));
       game.gold-=loss; sfx('bad');
@@ -747,7 +747,7 @@ function updateTribute(dt){
     game.tribute.time-=dt;
     if(game.tribute.time<=0){
       game.rep=Math.max(0, game.rep-5); sfx('bad');
-      toast(T('📜 <b>Trễ hạn cống phẩm!</b> Sứ thần phật ý — <b>-5 danh vọng</b>.','📜 <b>Tribute is late!</b> The envoy is displeased: <b>−5 prestige</b>.'),3800);
+      toast(T('📜 <b>Trễ hạn cống phẩm!</b> Sứ thần phật ý: <b>-5 danh vọng</b>.','📜 <b>Tribute is late!</b> The envoy is displeased: <b>−5 prestige</b>.'),3800);
       game.tribute=null; game.tributeCd=rand(50,80);
     }
   } else {
@@ -805,10 +805,10 @@ function renderStats(){
   ];
   const titles=[
     [T('👑 Đệ Nhất Thương Cảng','👑 First Trading Port'), game.level>=3],
-    [T('⚖️ Thần buôn — tiếp 50 thuyền','⚖️ Merchant prince: serve 50 ships'), game.served>=50],
-    [T('🛡️ Hộ quốc — đẩy giặc 3 lần','🛡️ Defender: repel 3 raids'), game.guardN>=3],
-    [T('🏗️ Đại kiến trúc sư — tổng cấp ≥ 15','🏗️ Master builder: total level ≥ 15'), lvls>=15],
-    [T('📜 Trung thần — dâng 5 cống phẩm','📜 Loyal servant: send 5 tributes'), game.tribOk>=5],
+    [T('⚖️ Thần buôn: tiếp 50 thuyền','⚖️ Merchant prince: serve 50 ships'), game.served>=50],
+    [T('🛡️ Hộ quốc: đẩy giặc 3 lần','🛡️ Defender: repel 3 raids'), game.guardN>=3],
+    [T('🏗️ Đại kiến trúc sư: tổng cấp ≥ 15','🏗️ Master builder: total level ≥ 15'), lvls>=15],
+    [T('📜 Trung thần: dâng 5 cống phẩm','📜 Loyal servant: send 5 tributes'), game.tribOk>=5],
   ];
   $('statsBody').innerHTML =
     rows.map(x=>`<p style="display:flex;justify-content:space-between;margin-bottom:6px">
@@ -859,7 +859,7 @@ function renderChips(){
       if(b.lv>game.level+1){ toast(T(`🔒 <b>${b.name}</b> mở ở cấp bến ${b.lv}. ${b.desc}.`,`🔒 <b>${b.name}</b> opens at port rank ${b.lv}. ${b.desc}.`)); return; }
       selBuild = selBuild===b.id ? null : b.id;
       $('buildHint').innerHTML = selBuild
-        ? T(`${b.ic} <b>${b.name}</b> — ${b.desc}. ${b.shore?'Chạm ô <b>ven bờ</b> (hàng dưới cùng)':'Chạm ô <b>đất trống</b>'} để dựng.`,`${b.ic} <b>${b.name}</b>: ${b.desc}. Tap ${b.shore?'a <b>shore plot</b> (bottom row)':'an <b>empty plot</b>'} to build.`)
+        ? T(`${b.ic} <b>${b.name}</b>: ${b.desc}. ${b.shore?'Chạm ô <b>ven bờ</b> (hàng dưới cùng)':'Chạm ô <b>đất trống</b>'} để dựng.`,`${b.ic} <b>${b.name}</b>: ${b.desc}. Tap ${b.shore?'a <b>shore plot</b> (bottom row)':'an <b>empty plot</b>'} to build.`)
         : T('Chọn công trình rồi chạm vào ô đất trống để dựng','Pick a building, then tap an empty plot to build it');
       const wasFocus=document.activeElement===el;
       renderChips();
@@ -892,7 +892,7 @@ function actAt(r,c){
   if(b.cap) game.cap+=b.cap;
   sfx('build');
   fly(L.ox+(c+0.5)*L.tile, L.oy+(r+0.3)*L.tile, b.ic+T(' Đã dựng!',' Built!'), '#d9a441');
-  if(b.id==='cau') toast(T('⚓ Cầu tàu mới dựng xong — thuyền buôn sẽ vào đông hơn!','⚓ New pier ready: more merchant ships will come!'));
+  if(b.id==='cau') toast(T('⚓ Cầu tàu mới dựng xong, thuyền buôn sẽ vào đông hơn!','⚓ New pier ready: more merchant ships will come!'));
   renderChips(); saveGame();
 }
 
@@ -967,7 +967,7 @@ function renderUp(){
   const btn=$('btnUp');
   if(lv>=3){ btn.textContent=T('★★ Tối đa','★★ Maxed'); btn.disabled=true; }
   else{ const cost=upCost(b,lv);
-    btn.textContent=T(`⬆️ Nâng cấp ${lv+1} — ${cost} quan`,`⬆️ Upgrade to ${lv+1}: ${cost} cash`);
+    btn.textContent=T(`⬆️ Nâng cấp ${lv+1}: ${cost} quan`,`⬆️ Upgrade to ${lv+1}: ${cost} cash`);
     btn.disabled=game.gold<cost; }
 }
 $('btnUp').onclick=()=>{
@@ -1210,7 +1210,7 @@ function startM1288(){
   musicStart();
   startWave1288(1);
   toast(T('🌊 <b>Đông 1287–1288.</b> Đoàn thuyền lương của Trương Văn Hổ tiến vào vịnh. '+
-    'Chạm vào <b>thuyền giặc</b> để bắn tên lửa — đừng để <b>5 thuyền</b> lọt qua!','🌊 <b>Winter 1287–1288.</b> Zhang Wenhu&#39;s grain fleet sails into the bay. Tap the <b>enemy ships</b> to shoot fire arrows; do not let <b>5 ships</b> get through!'), 6000);
+    'Chạm vào <b>thuyền giặc</b> để bắn tên lửa; đừng để <b>5 thuyền</b> lọt qua!','🌊 <b>Winter 1287–1288.</b> Zhang Wenhu&#39;s grain fleet sails into the bay. Tap the <b>enemy ships</b> to shoot fire arrows; do not let <b>5 ships</b> get through!'), 6000);
   sfx('gong');
 }
 function exitM1288(){
@@ -1222,7 +1222,7 @@ function exitM1288(){
 }
 function startWave1288(n){
   M1288.wave=n; M1288.toSpawn=5+n*2; M1288.spawnT=1;
-  if(n>1) toast(T(`⚔️ <b>Đợt ${n}/3</b> — thuyền lương giặc lại tiến vào!`,`⚔️ <b>Wave ${n}/3</b>: more enemy grain ships are coming!`), 3200);
+  if(n>1) toast(T(`⚔️ <b>Đợt ${n}/3</b>: thuyền lương giặc lại tiến vào!`,`⚔️ <b>Wave ${n}/3</b>: more enemy grain ships are coming!`), 3200);
 }
 function spawn1288(boss){
   const H=cv.height, W=cv.width;
@@ -1305,8 +1305,8 @@ function end1288(win){
   if(win){
     $('lvlTitle').textContent=T('ĐẠI THẮNG VÂN ĐỒN!','GREAT VICTORY AT VÂN ĐỒN!');
     $('lvlText').innerHTML=T(`Nhân Huệ Vương <b>Trần Khánh Dư</b> phục binh đánh tan đoàn
-      thuyền lương — <b>${M1288.sunk} thuyền</b> chìm xuống vịnh, Trương Văn Hổ tháo chạy
-      về Quỳnh Châu. Đại quân Nguyên ở Thăng Long <b>cạn lương</b>, buộc phải rút —
+      thuyền lương: <b>${M1288.sunk} thuyền</b> chìm xuống vịnh, Trương Văn Hổ tháo chạy
+      về Quỳnh Châu. Đại quân Nguyên ở Thăng Long <b>cạn lương</b>, buộc phải rút,
       mở đường cho <b>đại thắng Bạch Đằng</b> tháng 4 năm 1288. Chiến công của khanh
       được tâu về triều, vua tha tội trận thua trước, ban thưởng trọng hậu!`,
       `Prince Nhân Huệ <b>Trần Khánh Dư</b> springs the ambush and breaks the grain fleet:
@@ -1316,7 +1316,7 @@ function end1288(win){
       the king pardons the earlier defeat and rewards you richly!`);
   } else {
     $('lvlTitle').textContent=T('THUYỀN LƯƠNG LỌT LƯỚI…','THE GRAIN SHIPS SLIP THROUGH…');
-    $('lvlText').innerHTML=T(`Năm thuyền lương giặc vượt qua vịnh — quân Nguyên có thêm
+    $('lvlText').innerHTML=T(`Năm thuyền lương giặc vượt qua vịnh, quân Nguyên có thêm
       lương thảo, thế giặc thêm vững. Nhưng lịch sử còn đó: hãy vào trận lại,
       như Trần Khánh Dư sau trận thua đầu đã <i>«thu tàn quân, phục ở Vân Đồn
       chờ thuyền lương giặc»</i>. (Đã chìm ${M1288.sunk} thuyền)`,

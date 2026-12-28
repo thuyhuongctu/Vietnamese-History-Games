@@ -123,9 +123,9 @@
   <span class="chip">⭐ <b id="hRep">0</b></span>
   <span class="chip">🧺 <b id="hCarry">0</b>/<span id="hCap">10</span></span>
   <span class="chip">⚖️ <span data-en="Tax">Thuế</span> <b id="hTax">15</b>%</span>
-  <span class="chip" id="hNear">📍 <b id="hNearName">—</b></span>
-  <span class="chip goal" id="hGoalChip">🎯 <span id="hGoal">—</span></span>
-  <span class="chip">⛵ <span id="hShips">—</span></span>
+  <span class="chip" id="hNear">📍 <b id="hNearName">…</b></span>
+  <span class="chip goal" id="hGoalChip">🎯 <span id="hGoal">…</span></span>
+  <span class="chip">⛵ <span id="hShips">…</span></span>
   <button id="btnSound" type="button" aria-label="Tắt âm thanh" aria-pressed="true">🔊</button>
   <a id="btnHome" href="../index.html" aria-label="Về cổng trò chơi" data-en-aria-label="Back to all games">🏠</a>
   <div id="sun"><div id="sunBar"></div></div>
@@ -298,7 +298,7 @@ const T = (vi, en) => (EN ? en : vi);
     const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href;
   });
   // Đầu trang viết sẵn tiếng Anh (ngôn ngữ mặc định); chọn tiếng Việt thì đổi tiêu đề thẻ
-  if (!EN) { d.title = 'Vân Đồn 3D — Dạo Bến Thương Cảng (1149)'; return; }
+  if (!EN) { d.title = 'Vân Đồn 3D: Dạo Bến Thương Cảng (1149)'; return; }
   for (const el of d.querySelectorAll('[data-en]')) {
     el.innerHTML = el.dataset.en;
     // Nhãn tiếng Anh nằm trong khối lời tiếng Việt (lang="vi") thì tự khai lang="en" cho trình đọc màn hình
@@ -823,7 +823,7 @@ function updatePlayer(dt){
   for(const p of places){ if(p.off) continue;
     const d = Math.hypot(player.position.x-p.x, player.position.z-p.z); if(d < best){ best = d; nearest = p; } }
   { let nb = null, nd = 1e9; for(const p of places){ if(p.off) continue; const d = Math.hypot(player.position.x-p.x, player.position.z-p.z); if(d < nd){ nd = d; nb = p; } }
-    $('hNearName').textContent = nb ? `${nb.tag} · ${Math.round(nd)} m` : '—'; }
+    $('hNearName').textContent = nb ? `${nb.tag} · ${Math.round(nd)} m` : '…'; }
   const a = $('act');
   if(nearest && !dlgOpen){ a.style.display = 'block'; a.textContent = (nearest.kind==='stele' ? T('Đọc ','Read: ') : T('Gặp ','Talk: ')) + nearest.tag; }
   else a.style.display = 'none';
@@ -1127,7 +1127,7 @@ function renderHUD(){
   if(S.running){ const gs = goalState(); $('hGoal').textContent = `${chuong().muc.txt} · ${gs.p}`; $('hGoalChip').classList.toggle('ok', gs.ok); }
   const w = NATIONS.filter(n => S.ships[n.id] && S.ships[n.id].st==='docked')
     .map(n => `${n.name} ${Math.max(0, Math.ceil(S.ships[n.id].t))}s`);
-  $('hShips').textContent = w.length ? w.join(' · ') : (S.ships.tong ? T('chưa có thuyền đợi','no ship waiting') : '—');
+  $('hShips').textContent = w.length ? w.join(' · ') : (S.ships.tong ? T('chưa có thuyền đợi','no ship waiting') : '…');
 }
 let toastT = 0;
 function toast(html, ms){ const t = $('toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms||2600); }
