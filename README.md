@@ -74,23 +74,23 @@ web. It is free to play and to teach with, but it is not open-source software: s
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/portal.png" alt="Portal homepage presenting the games on a chronological timeline"></td>
-<td width="50%"><img src="docs/screenshots/van-don.png" alt="Vân Đồn: a developed trading port with piers, kilns, workshops and a watchtower"></td>
+<td width="50%"><img src="docs/screenshots/portal-v2.png" alt="Portal homepage presenting the games as cards in chronological order"></td>
+<td width="50%"><img src="docs/screenshots/van-don-v2.png" alt="Vân Đồn: a developed trading port with piers, kilns, workshops and a watchtower"></td>
 </tr>
 <tr>
-<td><b>Portal</b>: the games on a chronological timeline, labelled by historical basis.</td>
+<td><b>Portal</b>: the games in chronological order, labelled by historical basis.</td>
 <td><b>Vân Đồn (1149)</b>: the port after several rounds of construction: piers, pottery kilns, silk workshops, shrines and a naval watchtower.</td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/van-don-3d.jpg" alt="Vân Đồn 3D: the player, a clay figure of a court official, walking on the quay with a pottery kiln and silk workshop behind"></td>
-<td><img src="docs/screenshots/bac-hai-dao-captains.jpg" alt="Captain selection screen showing four illustrated captains and their abilities"></td>
+<td><img src="docs/screenshots/van-don-3d-v2.jpg" alt="Vân Đồn 3D: the player, a clay figure of a court official, standing by the tax house with the silk workshop and agarwood station behind"></td>
+<td><img src="docs/screenshots/bac-hai-dao-captains-v2.jpg" alt="Captain selection screen showing four illustrated captains and their abilities"></td>
 </tr>
 <tr>
 <td><b>Vân Đồn 3D (1149–1348)</b>: walking the quay as a clay figure; ships wait at the piers with orders against the clock.</td>
 <td><b>Bắc Hải Đảo (1780)</b>: four playable captains, each with distinct starting conditions and abilities.</td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/bac-hai-dao-3d.jpg" alt="Third-person view behind a junk sailing among limestone islands in 3D"></td>
+<td><img src="docs/screenshots/bac-hai-dao-3d-v2.jpg" alt="Third-person view behind a junk sailing among limestone islands in 3D"></td>
 <td><img src="docs/screenshots/cho-noi-v2.png" alt="Chợ Nổi title screen showing Hương in her sampan and the scoring rules"></td>
 </tr>
 <tr>

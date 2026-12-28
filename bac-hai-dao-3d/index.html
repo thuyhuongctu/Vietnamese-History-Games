@@ -1246,7 +1246,10 @@ const GFX = window.THD_GFX || { aa:true, ratio:Math.min(devicePixelRatio||1, 2) 
 window.renderer = new THREE.WebGLRenderer({ antialias:GFX.aa });
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(GFX.ratio);
-renderer.domElement.style.cssText = 'position:absolute;inset:0;z-index:0';
+// Phải khai cả width/height: gán cssText xoá mất kích thước setSize() vừa đặt, nên khung vẽ hiện theo cỡ bộ đệm.
+// Trên màn hình mật độ 2 hoặc 3 bộ đệm gấp đôi khung nhìn, người chơi chỉ thấy góc trên bên trái của cảnh và
+// thuyền mình nằm ngoài màn hình, cho tới khi có một lần đổi cỡ cửa sổ. Đo 28/12/2026: 2560×1600 trong khung 1280×800.
+renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0';
 renderer.domElement.setAttribute('role', 'img');
 renderer.domElement.setAttribute('aria-label', T('Vịnh Bắc Bộ 3D: thuyền buồm cánh dơi giữa các đảo đá vôi và thương cảng','The Gulf of Tonkin in 3D: a bat-wing junk among limestone islands and trading ports'));
 document.body.insertBefore(renderer.domElement, document.body.firstChild);

@@ -1,7 +1,7 @@
 /* ThuyHuong Digital — service worker
    Cache-first cho toàn bộ cổng game: cài một lần, chơi ngoại tuyến. */
 'use strict';
-const VERSION = 'thd-v83';
+const VERSION = 'thd-v84';
 const SHELL = [
   './',
   './index.html',
@@ -21,12 +21,12 @@ const SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './assets/portal/van-don.webp',
+  './assets/portal/van-don-choi-v2.webp',
   './assets/portal/bia-van-don.webp',
   './assets/portal/bia-bac-hai-dao.webp',
   './assets/portal/van-don-3d.webp',
-  './assets/portal/bac-hai-dao.webp',
-  './assets/portal/bac-hai-dao-3d.webp',
+  './assets/portal/bac-hai-dao-choi-v2.webp',
+  './assets/portal/bac-hai-dao-3d-choi-v2.webp',
   './assets/portal/bac-hai-dao-3d-v2.webp',
   './assets/portal/cho-noi-man-dau-v2.webp',
   './assets/portal/cho-noi-v3.webp',
@@ -45,7 +45,7 @@ const SHELL = [
   './van-don-3d/index.html',
   './bac-hai-dao/index.html',
   './bac-hai-dao/gioi-thieu.html',
-  './assets/portal/bac-hai-dao-captains.webp',
+  './assets/portal/bac-hai-dao-captains-v2.webp',
   './bac-hai-dao-3d/index.html',
   './cho-noi/index.html',
   './cho-noi/gioi-thieu.html',
