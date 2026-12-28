@@ -286,7 +286,7 @@ listings is in [`HUONG-DAN-PHAT-HANH.md`](HUONG-DAN-PHAT-HANH.md) (in Vietnamese
 | 3D games (Vân Đồn 3D, Bắc Hải Đảo 3D) | [three.js](https://threejs.org/) r147, vendored locally |
 | Characters in Vân Đồn 3D | Photographed clay figures, background removed, shown as camera-facing cut-outs (WebP with alpha); the player figure is split into body and two feet for walking |
 | 2D game engine (Chợ Nổi) | [Phaser 3](https://phaser.io/) v3.90.0, vendored locally |
-| Sprites in Chợ Nổi | The player's boat (21 frames) is a clay-figure sprite sheet from the author's Je-mappelle-Huong repository, generated with Google Gemini from her clay character and re-tiled here to stay within 2048 px. The fruit boat and the bánh mì are clay-style pictures the author produced with an image-generation model on a green screen, keyed out in code. Six kinds of produce and the driftwood are modelled in code with three.js and captured as WebP with alpha by `tools/ve-cho-noi-dat-set.html` |
+| Sprites in Chợ Nổi | The player's boat (21 frames) is a clay-figure sprite sheet from the author's Je-mappelle-Huong repository, generated with Google Gemini from her clay character and re-tiled here to stay within 2048 px. The fruit boat, six kinds of produce, the bánh mì and the driftwood are clay-style pictures the author produced with an image-generation model on a green screen, keyed out by `tools/tach-nen-xanh.py` |
 | Audio | Web Audio API for generated music and sound effects; four MP3 songs fetched on demand |
 | Application platform | Progressive Web App: manifest, service worker, shortcuts |
 | Persistence | Browser `localStorage`, device-local only |
@@ -389,10 +389,10 @@ Vendored third-party libraries are excluded from the reservation above and keep 
 | [Phaser](https://phaser.io/) | 3.90.0 | MIT ([`assets/vendor/PHASER-LICENSE.md`](assets/vendor/PHASER-LICENSE.md)) |
 | [three.js](https://threejs.org/) | r147 | MIT |
 
-Three pictures in `cho-noi/assets/` are likewise outside that reservation, because their
+The pictures in `cho-noi/assets/` are likewise outside that reservation, because their
 imagery was produced by image-generation models and is subject to the terms of those
-services: `huong-cheo-xuong.webp` (Google Gemini), `ghe-trai-cay.webp` and `banh-mi.webp`.
-Sources are listed in [`cho-noi/README.md`](cho-noi/README.md).
+services: `huong-cheo-xuong.webp` (Google Gemini), and the fruit boat, produce, bánh mì and
+driftwood pictures. Sources are listed in [`cho-noi/README.md`](cho-noi/README.md).
 
 ## Author and contact
 
