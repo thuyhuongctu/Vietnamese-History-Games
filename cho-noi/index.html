@@ -23,13 +23,34 @@
   header a{color:var(--celadon);text-decoration:none;font-size:12px;letter-spacing:2px}
   h1{font-family:Georgia,"Times New Roman",serif;color:var(--dong);
     font-size:clamp(20px,5vw,30px);letter-spacing:1px;margin-top:4px}
-  #khung{width:min(96vw,480px);margin:10px auto 18px;border:1.5px solid var(--wood);
+  /* Khung chơi dọc tỉ lệ 2:3. Chỉ giới hạn bề ngang thì ở màn hình thấp hơn khoảng 860px khung cao 720px tràn
+     xuống dưới, phải cuộn trang mới thấy xuồng. Nên bề ngang còn bị chặn theo chiều cao còn lại sau phần đầu
+     trang (164px). Dòng vh đứng trước cho trình duyệt chưa có dvh. Đo 28/12/2026.
+     aspect-ratio cho khung một chiều cao do CSS định: thiếu nó, Phaser canh khung vẽ theo chiều cao CŨ của chính
+     khung vẽ, nên sau khi xoay máy hay phóng to cửa sổ khung vẽ kẹt ở cỡ nhỏ cho tới khi tải lại trang. */
+  #khung{width:min(96vw,480px,calc((100vh - 164px) * 2 / 3));width:min(96vw,480px,calc((100dvh - 164px) * 2 / 3));
+    aspect-ratio:2/3;margin:10px auto 18px;border:1.5px solid var(--wood);
     border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5)}
   #khung canvas{display:block}
   footer{text-align:center;color:#a39373;font-size:11.5px;padding:0 16px 26px;line-height:1.8}
   footer b{color:var(--celadon)}
   .lang{margin-top:8px;background:none;border:1px solid var(--wood);color:var(--nga);border-radius:999px;padding:5px 14px;font:600 12.5px system-ui,sans-serif;cursor:pointer}
   .lang:hover{border-color:var(--dong)}
+  /* Màn hẹp: tiêu đề xuống hai, ba dòng (bản tiếng Anh ở 320px là ba) nên phần đầu trang cao hơn.
+     Đứng TRƯỚC quy tắc xoay ngang để quy tắc ấy thắng khi cả hai cùng khớp. */
+  @media (max-width:640px){
+    #khung{width:min(96vw,calc((100vh - 190px) * 2 / 3));width:min(96vw,calc((100dvh - 190px) * 2 / 3))}
+  }
+  /* Điện thoại xoay ngang: phần đầu trang chiếm hơn một phần ba chiều cao, khung chơi chỉ còn bằng con tem.
+     Xếp ba cột: tiêu đề bên trái, khung chơi cao gần hết màn hình ở giữa, chú thích bên phải. Chỉ khi màn hình
+     rộng ít nhất gấp rưỡi chiều cao: màn gần vuông (chia đôi màn hình) không đủ chỗ cho hai cột bên. */
+  @media (min-aspect-ratio:3/2) and (max-height:560px){
+    body{min-height:100vh;min-height:100dvh;flex-direction:row;justify-content:center;align-items:center;gap:14px;padding:0 10px}
+    .songly{display:none}
+    header,footer{flex:1 1 0;min-width:0;max-width:300px;padding:8px 4px}
+    h1{font-size:clamp(16px,2.6vw,22px)}
+    #khung{flex:none;margin:8px 0;width:calc((100vh - 22px) * 2 / 3);width:calc((100dvh - 22px) * 2 / 3)}
+  }
 /* Khả năng tiếp cận: viền khi dùng bàn phím, giảm chuyển động khi máy yêu cầu */
 :focus-visible{outline:3px solid #f2d48a;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}}
