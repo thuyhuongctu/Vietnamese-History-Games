@@ -155,7 +155,7 @@ works on low-powered devices.
 An arcade game set in the floating markets that formed along the canals of the
 Mekong Delta as settlers opened up the southern provinces. A merchant barge crosses
 the river releasing produce; the player steers a sampan (*xuồng ba lá*) to catch
-coconuts, bananas, watermelons, mangoes, pineapples and rice (one to three points
+coconuts, bananas, watermelons, mangoes, bánh mì, pineapples and rice (one to three points
 each) while avoiding driftwood (minus five points). A session lasts ninety seconds
 and the drop rate increases progressively. Built on the Phaser 3 engine.
 
@@ -286,7 +286,7 @@ listings is in [`HUONG-DAN-PHAT-HANH.md`](HUONG-DAN-PHAT-HANH.md) (in Vietnamese
 | 3D games (Vân Đồn 3D, Bắc Hải Đảo 3D) | [three.js](https://threejs.org/) r147, vendored locally |
 | Characters in Vân Đồn 3D | Photographed clay figures, background removed, shown as camera-facing cut-outs (WebP with alpha); the player figure is split into body and two feet for walking |
 | 2D game engine (Chợ Nổi) | [Phaser 3](https://phaser.io/) v3.90.0, vendored locally |
-| Sprites in Chợ Nổi | The player's boat (21 frames) is a clay-figure sprite sheet from the author's Je-mappelle-Huong repository; the fruit boat (25 frames) is one from the BizOn repository, which is jointly owned by Do Thuy Huong and Phan Anh Tu. The imagery of both was generated with Google Gemini from clay characters, and the frames were re-tiled here to stay within 2048 px. Six kinds of produce and the driftwood are modelled in code with three.js and captured as WebP with alpha by `tools/ve-cho-noi-dat-set.html` |
+| Sprites in Chợ Nổi | The player's boat (21 frames) is a clay-figure sprite sheet from the author's Je-mappelle-Huong repository, generated with Google Gemini from her clay character and re-tiled here to stay within 2048 px. The fruit boat and the bánh mì are clay-style pictures the author produced with an image-generation model on a green screen, keyed out in code. Six kinds of produce and the driftwood are modelled in code with three.js and captured as WebP with alpha by `tools/ve-cho-noi-dat-set.html` |
 | Audio | Web Audio API for generated music and sound effects; four MP3 songs fetched on demand |
 | Application platform | Progressive Web App: manifest, service worker, shortcuts |
 | Persistence | Browser `localStorage`, device-local only |
@@ -389,11 +389,10 @@ Vendored third-party libraries are excluded from the reservation above and keep 
 | [Phaser](https://phaser.io/) | 3.90.0 | MIT ([`assets/vendor/PHASER-LICENSE.md`](assets/vendor/PHASER-LICENSE.md)) |
 | [three.js](https://threejs.org/) | r147 | MIT |
 
-Two sprite sheets in `cho-noi/assets/` are likewise outside that reservation. The imagery of
-`huong-cheo-xuong.webp` and `ghe-hang-bong.webp` was generated with Google Gemini from clay
-characters and is subject to Google's terms for generated content. `ghe-hang-bong.webp`
-comes from the BizOn repository (© 2026 Do Thuy Huong and Phan Anh Tu) and shows a character
-of that project. Sources are listed in [`cho-noi/README.md`](cho-noi/README.md).
+Three pictures in `cho-noi/assets/` are likewise outside that reservation, because their
+imagery was produced by image-generation models and is subject to the terms of those
+services: `huong-cheo-xuong.webp` (Google Gemini), `ghe-trai-cay.webp` and `banh-mi.webp`.
+Sources are listed in [`cho-noi/README.md`](cho-noi/README.md).
 
 ## Author and contact
 
