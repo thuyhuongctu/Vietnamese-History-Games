@@ -283,7 +283,7 @@ class ManChoi extends Phaser.Scene {
     const mon = laGo
       ? { hinh: GO_TROI, diem: -5 }
       : NONG_SAN[Math.floor(Math.random() * NONG_SAN.length)];
-    const chu = hinh(this, this.ghe.x, this.ghe.y + 46, mon.hinh, laGo ? 62 : 44);
+    const chu = hinh(this, this.ghe.x, this.ghe.y + 46, mon.hinh, laGo ? 70 : 54);   // 28/12/2026: món rơi hiện to hơn (44 → 54, gỗ 62 → 70) cho thấy chi tiết; vùng va chạm vẫn 40×40
     // thêm vào nhóm TRƯỚC rồi mới đặt vận tốc — nhóm vật lý enable lại body khi add
     this.hang.add(chu);
     chu.body.setVelocityY(this.tocDoRoi + Math.random() * 60);
