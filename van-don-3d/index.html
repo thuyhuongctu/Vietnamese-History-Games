@@ -90,7 +90,10 @@
     justify-content:center;padding:16px;overflow:auto;touch-action:pan-y}
   .card{width:min(94vw,560px);background:var(--panel);border:2px solid var(--dong);border-radius:18px;
     padding:20px 18px;text-align:center;max-height:94vh;overflow:auto}
-  .ov.pick{align-items:flex-end;background:linear-gradient(#160d0400 0%,#160d0400 34%,#160d04f2 52%);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  /* Thẻ mở đầu cao hơn màn hình (988px ở khung 1280×800). Canh đáy bằng align-items:flex-end thì phần tràn lên
+     trên KHÔNG cuộn tới được: mất tên game, và ở màn hình thấp mất cả ô chọn nhân vật. Xếp cột đảo chiều thì
+     thẻ vẫn nằm sát đáy, nút «Ra bến» vẫn hiện ngay, mà cuộn ngược lên được. Đo 28/12/2026. */
+  .ov.pick{flex-direction:column-reverse;justify-content:flex-start;align-items:center;background:linear-gradient(#160d0400 0%,#160d0400 34%,#160d04f2 52%);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   .ov.pick .card{max-height:none;overflow:visible}
   .card details{text-align:left;font-size:14px;margin:10px 0}
   .song{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}
