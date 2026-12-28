@@ -1,7 +1,7 @@
 /* ThuyHuong Digital — service worker
    Cache-first cho toàn bộ cổng game: cài một lần, chơi ngoại tuyến. */
 'use strict';
-const VERSION = 'thd-v87';
+const VERSION = 'thd-v88';
 const SHELL = [
   './',
   './index.html',
@@ -29,7 +29,7 @@ const SHELL = [
   './assets/portal/bac-hai-dao-3d-choi-v2.webp',
   './assets/portal/bac-hai-dao-3d-v2.webp',
   './assets/portal/cho-noi-man-dau-v2.webp',
-  './assets/portal/cho-noi-v3.webp',
+  './assets/portal/cho-noi-v4.webp',
   './bac-hai-dao/assets/nhac/bac-hai-dao-bia.jpg',
   './van-don/index.html',
   './van-don/gioi-thieu.html',

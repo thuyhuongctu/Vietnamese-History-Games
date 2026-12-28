@@ -15,6 +15,9 @@ Từ 28/12/2026 trang cổng không còn dùng `cho-noi-v2.webp`: ảnh bìa Ch�
 `assets/portal/cho-noi-v3.webp`, ghép từ chính các tượng đất sét đang dùng trong game (ghe trái
 cây, khóm, xoài, chuối, gỗ trôi, Hương chèo xuồng) trên nền sông vẽ bằng Pillow, cho bìa và
 game cùng một hình. Tệp `cho-noi-v2.webp` và cảnh `?canh=cho-noi` giữ lại làm tư liệu.
+Cùng ngày, ảnh bìa được ghép lại thành `assets/portal/cho-noi-v4.webp` với bố cục mới: đủ bảy món
+nông sản của game (thêm dừa, dưa hấu, bánh mì, bó lúa) rơi thành dòng từ ghe xuống xuồng. Tệp
+`cho-noi-v3.webp` giữ lại, không còn trang nào dùng.
 
 Ảnh chụp màn hình game cũ `bac-hai-dao-3d.webp` vẫn giữ nguyên nhưng không còn trang nào dùng: từ
 28/12/2026 thư viện ảnh của trang giới thiệu dùng ảnh chụp lại `bac-hai-dao-3d-choi-v2.webp`. Ảnh `cho-noi.webp` (bản emoji) cũng giữ nguyên nhưng không còn trang nào dùng:
