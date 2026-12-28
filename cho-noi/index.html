@@ -92,16 +92,36 @@ const NONG_SAN = [
   { hinh: 'xoai', diem: 2 }, { hinh: 'khom', diem: 3 }, { hinh: 'lua', diem: 3 },
 ];
 const GO_TROI = 'go-troi';
-const HINH = ['xuong-a', 'xuong-b', 'ghe-bau', 'dua', 'chuoi', 'dua-hau', 'xoai', 'khom', 'lua', 'go-troi'];
+const HINH = ['dua', 'chuoi', 'dua-hau', 'xoai', 'khom', 'lua', 'go-troi'];
+/* Xuồng và ghe là hai tờ tranh động (28/12/2026). Ba hình xuồng, ghe do mã vẽ ở bản trước bị chê là «người mô hình», nên thay bằng
+   tượng đất sét có sẵn trong hai kho của tác giả: Hương chèo xuồng (trang cá nhân) và ghe hàng bông (BizOn). Tờ gốc xếp 8 cột, rộng
+   2816 và 3360 px: quá giới hạn 2048 px của WebGL trên máy cũ, tải vẫn xong nên không rơi về emoji mà xuồng, ghe cứ thế không hiện.
+   Nên xếp lại lưới: xuồng 5 cột (1760×1280), ghe 4 cột (1680×1792). Đổi ảnh thì giữ mỗi cạnh không quá 2048.
+   qua: phát xuôi rồi ngược, vì tờ xuồng không có khung nối vòng. */
+const TRANH_DONG = {
+  'huong-cheo-xuong': { rong: 352, cao: 256, khung: 21, fps: 12, qua: true },
+  'ghe-hang-bong': { rong: 420, cao: 256, khung: 25, fps: 8, qua: false },
+};
 // Ảnh nào không tải được (mất mạng mà bộ nhớ đệm thiếu tệp, máy cũ không đọc WebP) thì lùi về emoji như trước ngày 28/12/2026.
 // Không có đường lui này thì Phaser vẽ cùng một ô vuông cho mọi món: người chơi không phân biệt được nông sản với gỗ trôi.
-const EMOJI = { 'xuong-a': '🛶', 'xuong-b': '🛶', 'ghe-bau': '⛵', dua: '🥥', chuoi: '🍌', 'dua-hau': '🍉', xoai: '🥭', khom: '🍍', lua: '🌾', 'go-troi': '🪵' };
+const EMOJI = { 'huong-cheo-xuong': '🛶', 'ghe-hang-bong': '⛵', dua: '🥥', chuoi: '🍌', 'dua-hau': '🍉', xoai: '🥭', khom: '🍍', lua: '🌾', 'go-troi': '🪵' };
 // đặt ảnh theo bề ngang mong muốn (px trong khung 480×720), giữ tỉ lệ
 function hinh(scene, x, y, ten, rong) {
   if (!scene.textures.exists(ten)) return scene.add.text(x, y, EMOJI[ten], { fontSize: `${Math.round(Math.min(rong, 84) * 0.8)}px` }).setOrigin(0.5);
   const a = scene.add.image(x, y, ten).setOrigin(0.5);
   a.setScale(rong / a.width);
   return a;
+}
+// Tranh động: như hinh(), nhưng là sprite chạy vòng khung. Người chọn «giảm chuyển động» thì đứng yên ở khung đầu.
+function hinhDong(scene, x, y, ten, rong) {
+  if (!scene.textures.exists(ten)) return hinh(scene, x, y, ten, rong);
+  const t = TRANH_DONG[ten], h = scene.add.sprite(x, y, ten, 0);
+  h.setDisplaySize(rong, rong * t.cao / t.rong);
+  if (!GIAM_CHUYEN_DONG) {
+    if (!scene.anims.exists(ten)) scene.anims.create({ key: ten, frames: scene.anims.generateFrameNumbers(ten, { start: 0, end: t.khung - 1 }), frameRate: t.fps, repeat: -1, yoyo: t.qua });
+    h.play(ten);
+  }
+  return h;
 }
 // một hàng gồm ảnh và chữ xen nhau, canh giữa theo bề ngang: phan = [{ anh, rong }] hoặc [{ chu }]
 function hangHinhChu(scene, y, phan, kieu) {
@@ -166,7 +186,10 @@ function veSong(scene) {
 /* =============== MÀN MỞ ĐẦU =============== */
 class ManMoDau extends Phaser.Scene {
   constructor() { super('modau'); }
-  preload() { for (const ten of HINH) this.load.image(ten, `assets/${ten}.webp`); }
+  preload() {
+    for (const ten of HINH) this.load.image(ten, `assets/${ten}.webp`);
+    for (const [ten, t] of Object.entries(TRANH_DONG)) this.load.spritesheet(ten, `assets/${ten}.webp`, { frameWidth: t.rong, frameHeight: t.cao, endFrame: t.khung - 1 });
+  }
   create() {
     veSong(this);
     this.add.text(W / 2, 128, T('CHỢ NỔI', 'FLOATING MARKET'), {
@@ -175,12 +198,12 @@ class ManMoDau extends Phaser.Scene {
     this.add.text(W / 2, 176, T('Phiên chợ trên sông · Đất Phương Nam', 'A market day on the river · the southern frontier'), {
       fontFamily: '"Segoe UI", system-ui, sans-serif', fontSize: EN ? '14.5px' : '16px', color: '#9ec5ab', fontStyle: 'italic',
     }).setOrigin(0.5);
-    hinh(this, W / 2, 268, 'xuong-a', 230);
+    hinhDong(this, W / 2, 262, 'huong-cheo-xuong', 200);
     const kieuLuat = {
       fontSize: EN ? '15px' : '16.5px', color: '#f2e8d5', align: 'center', lineSpacing: 9,
       fontFamily: '"Segoe UI", system-ui, sans-serif', wordWrap: { width: 430 },
     };
-    this.add.text(W / 2, 357, T('Ghe bầu thả hàng — chèo xuồng tới hứng:', 'The trading junk drops produce: paddle over to catch it.'), kieuLuat).setOrigin(0.5);
+    this.add.text(W / 2, 357, T('Ghe hàng thả nông sản — chèo xuồng tới hứng:', 'The fruit boat drops produce: paddle over to catch it.'), kieuLuat).setOrigin(0.5);
     // bảng điểm của từng món: ảnh món hàng đứng cạnh số điểm
     hangHinhChu(this, 392, [
       { anh: 'dua', rong: 30 }, { anh: 'chuoi', rong: 30 }, { chu: '+1  ·' },
@@ -221,27 +244,21 @@ class ManChoi extends Phaser.Scene {
     this.nhipTha = 950;          // ms giữa hai lần thả — rút ngắn dần
     this.tocDoRoi = 150;
 
-    // ghe bầu chạy ngang phía trên
-    // 28/12/2026: ghe và xuồng phóng to (132 → 190 và 180 px) cho thấy rõ mắt ghe, thúng trái cây, người chèo
-    this.ghe = hinh(this, W / 2, 104, 'ghe-bau', 190);
+    // ghe hàng bông chạy ngang phía trên
+    this.ghe = hinhDong(this, W / 2, 108, 'ghe-hang-bong', 210);
     this.gheHuong = 1;
 
-    // xuồng ba lá của người chơi
+    // xuồng của người chơi: vùng hứng là một thân vô hình, hình vẽ đi theo nó
     this.xuong = this.physics.add.sprite(W / 2, H - 74, null).setVisible(false);
     // vùng hứng nới theo thân xuồng mới (thân hiện rộng khoảng 166 px); để 104 như cũ thì món rơi trúng mũi xuồng mà không tính
     this.xuong.body.setSize(128, 40);
     this.xuong.setCollideWorldBounds(true);
-    // Thân xuồng hiện rộng hơn vùng hứng (83 px mỗi bên so với 64): để giới hạn là cả khung thì mũi xuồng lòi 19 px ra ngoài.
-    // Thu giới hạn của vùng hứng vào 20 px mỗi bên. Đừng chặn bằng cách gán lại this.xuong.x trong update(): đã thử, chạm sát mép
+    // Khung tranh rộng hơn vùng hứng: từ tâm vùng hứng, hình lấn 87 px sang trái và 109 px sang phải (mái chèo). Thu giới hạn của
+    // vùng hứng vào cho hình nằm trọn trong khung. Đừng chặn bằng cách gán lại this.xuong.x trong update(): đã thử, chạm sát mép
     // thì xuồng nhảy 64 px vào giữa, vì Arcade cộng thêm quãng nó vừa đẩy thân vào trong khung.
-    this.xuong.body.setBoundsRectangle(new Phaser.Geom.Rectangle(20, 0, W - 40, H));
-    this.xuongHinh = hinh(this, 0, 0, 'xuong-a', 180);
-    // hai khung chèo đổi nhau; người chọn «giảm chuyển động» thì xuồng đứng yên một khung
-    if (!GIAM_CHUYEN_DONG && this.textures.exists('xuong-a') && this.textures.exists('xuong-b')) {
-      this.time.addEvent({ delay: 320, loop: true, callback: () => {
-        this.xuongHinh.setTexture(this.xuongHinh.texture.key === 'xuong-a' ? 'xuong-b' : 'xuong-a');
-      } });
-    }
+    this.xuong.body.setBoundsRectangle(new Phaser.Geom.Rectangle(23, 0, 412, H));
+    this.xuongHinh = hinhDong(this, 0, 0, 'huong-cheo-xuong', 200);
+    this.xuongHinh.setDepth(2);   // món rơi lướt sau lưng người chèo rồi mới vào lòng xuồng
 
     this.hang = this.physics.add.group();
     this.physics.add.overlap(this.xuong, this.hang, (x, mon) => this.hung(mon));
@@ -283,7 +300,7 @@ class ManChoi extends Phaser.Scene {
     const mon = laGo
       ? { hinh: GO_TROI, diem: -5 }
       : NONG_SAN[Math.floor(Math.random() * NONG_SAN.length)];
-    const chu = hinh(this, this.ghe.x, this.ghe.y + 46, mon.hinh, laGo ? 62 : 44);
+    const chu = hinh(this, this.ghe.x, this.ghe.y + 46, mon.hinh, laGo ? 70 : 54);   // 28/12/2026: món rơi hiện to hơn (44 → 54, gỗ 62 → 70) cho thấy chi tiết; vùng va chạm vẫn 40×40
     // thêm vào nhóm TRƯỚC rồi mới đặt vận tốc — nhóm vật lý enable lại body khi add
     this.hang.add(chu);
     chu.body.setVelocityY(this.tocDoRoi + Math.random() * 60);
@@ -297,7 +314,7 @@ class ManChoi extends Phaser.Scene {
     const d = mon.getData('diem');
     this.diem = Math.max(0, this.diem + d);
     if (d > 0) { keu(d + 1); } else { keu(0, 0.2, 0.3); if (!GIAM_CHUYEN_DONG) this.cameras.main.shake(160, 0.012); }
-    const bay = this.add.text(this.xuong.x, this.xuong.y - 62, d > 0 ? `+${d}` : `${d}`, {
+    const bay = this.add.text(this.xuong.x, this.xuong.y - 128, d > 0 ? `+${d}` : `${d}`, {
       fontSize: '24px', color: d > 0 ? '#d9a441' : '#a5402e', fontStyle: 'bold',
     }).setOrigin(0.5);
     this.tweens.add({ targets: bay, y: bay.y - 42, alpha: 0, duration: 600, onComplete: () => bay.destroy() });
@@ -310,17 +327,19 @@ class ManChoi extends Phaser.Scene {
   }
 
   update() {
-    // ghe bầu lượn qua lại
+    // ghe hàng lượn qua lại
     this.ghe.x += this.gheHuong * 2.1;
-    if (this.ghe.x > W - 96 || this.ghe.x < 96) this.gheHuong *= -1;   // nửa bề ngang ghe là 95 px, quay đầu trước khi lòi ra ngoài khung
-    // ảnh ghe bầu vẽ mũi (có mắt ghe) quay sang TRÁI, nên lật khi đi sang phải; để như thời emoji (lật khi đi trái) thì ghe chạy giật lùi
+    if (this.ghe.x > W - 106 || this.ghe.x < 106) this.gheHuong *= -1;   // nửa bề ngang ghe là 105 px, quay đầu trước khi lòi ra ngoài khung
+    // ảnh ghe có mũi quay sang TRÁI, nên lật khi đi sang phải; để như thời emoji (lật khi đi trái) thì ghe chạy giật lùi
     this.ghe.setFlipX(this.gheHuong > 0);
 
     // điều khiển xuồng bằng phím
     if (this.phim.left.isDown || this.phimAD.A.isDown) this.xuong.setVelocityX(-330);
     else if (this.phim.right.isDown || this.phimAD.D.isDown) this.xuong.setVelocityX(330);
     else this.xuong.setVelocityX(0);
-    this.xuongHinh.setPosition(this.xuong.x, this.xuong.y - 19);
+    // Thân xuồng nằm lệch trong khung tranh: tâm lòng xuồng ở (156, 200) của khung 352×256, nên đẩy hình sang phải 11 px và lên 41 px
+    // cho lòng xuồng trùng vùng hứng. Hình thay bằng emoji (tải ảnh hỏng) thì không có khung để lệch.
+    if (this.xuongHinh.anims) this.xuongHinh.setPosition(this.xuong.x + 11, this.xuong.y - 41); else this.xuongHinh.setPosition(this.xuong.x, this.xuong.y - 19);
 
     // dọn món đã rơi quá đáy
     this.hang.children.each((c) => { if (c.y > H + 40) c.destroy(); });
@@ -393,7 +412,7 @@ new Phaser.Game({
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   scene: [ManMoDau, ManChoi, ManTanCho],
   callbacks: { postBoot: g => { g.canvas.setAttribute('role', 'img');
-    g.canvas.setAttribute('aria-label', 'Chợ nổi trên sông: xuồng ba lá hứng nông sản từ ghe bầu, né gỗ trôi'); } },
+    g.canvas.setAttribute('aria-label', 'Chợ nổi trên sông: chèo xuồng hứng nông sản từ ghe hàng, né gỗ trôi'); } },
 });
 </script>
 </body>
