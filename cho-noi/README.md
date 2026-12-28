@@ -16,9 +16,19 @@ xuồng ba lá hứng cho đầy khoang trước khi tan chợ.
   giấy phép MIT) — engine được vendor tại `../assets/vendor/phaser.min.js`,
   không phụ thuộc CDN nên vẫn chạy ngoại tuyến qua service worker.
 - Arcade Physics cho chuyển động rơi và va chạm xuồng–hàng.
-- Đồ hoạ: mười hình đất nặn (xuồng ba lá hai khung chèo, ghe bầu, sáu món nông sản, gỗ trôi) là ảnh WebP nền
-  trong suốt trong `assets/`, dựng bằng three.js rồi chụp lại bằng `../tools/ve-cho-noi-dat-set.html`. Hình do mã vẽ,
-  không qua mô hình tạo ảnh. Nền sông phù sa vẫn vẽ bằng `Graphics`; biểu tượng trong chữ (🧺 ⏱ 🏆 🌴…) vẫn là emoji.
+- Đồ hoạ, ảnh WebP nền trong suốt trong `assets/`:
+  - Xuồng người chơi (`huong-cheo-xuong.webp`, 21 khung): tờ tranh động Hương chèo xuồng, lấy từ
+    `assets/img/tranh-dong/huong-cheo-thuyen-v3.webp` của kho Je-mappelle-Huong.
+  - Ghe thả hàng (`ghe-hang-bong.webp`, 25 khung): tờ tranh động ghe hàng bông có cô Hương và thầy Tú, lấy từ
+    `assets/character/tranh-dong/huong-tu-ghe-cheo-v2.webp` của kho BizOn. Kho BizOn thuộc bản quyền chung của
+    Đỗ Thùy Hương và Phan Anh Tú, và nhân vật thầy Tú là của kho ấy; tệp này vì thế không nằm trong phần bản quyền
+    riêng của kho này.
+  - Phần hình của cả hai tờ do **Google Gemini** sinh ra từ nhân vật đất sét (tách nền bằng mã); ghi nhận gốc nằm ở
+    `THIRD-PARTY.md` và `assets/models/SOURCES.md` của hai kho nguồn. Ở đây chỉ xếp lại lưới khung (5 và 4 cột thay vì
+    8) cho mỗi cạnh ảnh không quá 2048 px, rồi nén lại WebP chất lượng 90.
+  - Sáu món nông sản và khúc gỗ trôi do mã vẽ: dựng bằng three.js rồi chụp lại bằng `../tools/ve-cho-noi-dat-set.html`,
+    không qua mô hình tạo ảnh.
+  - Nền sông phù sa vẫn vẽ bằng `Graphics`; biểu tượng trong chữ (🧺 ⏱ 🏆 🌴…) vẫn là emoji.
 - Âm thanh ngũ cung (C–D–E–G–A) sinh bằng WebAudio, đồng bộ chất nhạc với
   Vân Đồn và Bắc Hải Đảo.
 - Ba scene: `ManMoDau` → `ManChoi` → `ManTanCho`; khung 480×720 co giãn
