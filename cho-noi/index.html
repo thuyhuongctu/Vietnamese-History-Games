@@ -84,27 +84,27 @@ nutNN.addEventListener('click', () => {
   try { localStorage.setItem('thd-lang', EN ? 'vi' : 'en'); } catch (e) {}
   const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href;
 });
-/* Hình đất nặn (28/12/2026, thay cho emoji): mỗi món là một ảnh WebP nền trong suốt trong assets/, dựng bằng three.js rồi chụp lại
-   bằng ../tools/ve-cho-noi-dat-set.html. Hình do mã vẽ, không qua mô hình tạo ảnh. Emoji phụ thuộc phông của từng máy
+/* Hình đất nặn (28/12/2026, thay cho emoji): mỗi món là một ảnh WebP nền trong suốt trong assets/. Sáu món nông sản và gỗ trôi dựng
+   bằng three.js rồi chụp lại bằng ../tools/ve-cho-noi-dat-set.html; bánh mì và ghe là ảnh tác giả tạo bằng mô hình tạo ảnh, tách
+   nền xanh bằng mã. Emoji phụ thuộc phông của từng máy
    (có máy hiện ô vuông); ảnh thì máy nào cũng như nhau. */
 const NONG_SAN = [
   { hinh: 'dua', diem: 1 }, { hinh: 'chuoi', diem: 1 }, { hinh: 'dua-hau', diem: 2 },
-  { hinh: 'xoai', diem: 2 }, { hinh: 'khom', diem: 3 }, { hinh: 'lua', diem: 3 },
+  { hinh: 'xoai', diem: 2 }, { hinh: 'banh-mi', diem: 2 }, { hinh: 'khom', diem: 3 }, { hinh: 'lua', diem: 3 },
 ];
 const GO_TROI = 'go-troi';
-const HINH = ['dua', 'chuoi', 'dua-hau', 'xoai', 'khom', 'lua', 'go-troi'];
-/* Xuồng và ghe là hai tờ tranh động (28/12/2026). Ba hình xuồng, ghe do mã vẽ ở bản trước bị chê là «người mô hình», nên thay bằng
-   tượng đất sét có sẵn trong hai kho của tác giả: Hương chèo xuồng (trang cá nhân) và ghe hàng bông (BizOn). Tờ gốc xếp 8 cột, rộng
-   2816 và 3360 px: quá giới hạn 2048 px của WebGL trên máy cũ, tải vẫn xong nên không rơi về emoji mà xuồng, ghe cứ thế không hiện.
-   Nên xếp lại lưới: xuồng 5 cột (1760×1280), ghe 4 cột (1680×1792). Đổi ảnh thì giữ mỗi cạnh không quá 2048.
-   qua: phát xuôi rồi ngược, vì tờ xuồng không có khung nối vòng. */
+const HINH = ['dua', 'chuoi', 'dua-hau', 'xoai', 'banh-mi', 'khom', 'lua', 'go-troi', 'ghe-trai-cay'];
+/* Xuồng người chơi là một tờ tranh động (28/12/2026): Hương chèo xuồng, tượng đất sét có sẵn ở trang cá nhân của tác giả, thay cho
+   hình do mã vẽ bị chê là «người mô hình». Tờ gốc xếp 8 cột, rộng 2816 px: quá giới hạn 2048 px của WebGL trên máy cũ, tải vẫn xong
+   nên không rơi về emoji mà xuồng cứ thế không hiện. Nên xếp lại 5 cột (1760×1280). Đổi ảnh thì giữ mỗi cạnh không quá 2048.
+   qua: phát xuôi rồi ngược, vì tờ xuồng không có khung nối vòng.
+   Ghe thả hàng nay là ảnh tĩnh ghe-trai-cay (tác giả tạo và gửi 28/12/2026), thay tờ tranh động lấy từ BizOn. */
 const TRANH_DONG = {
   'huong-cheo-xuong': { rong: 352, cao: 256, khung: 21, fps: 12, qua: true },
-  'ghe-hang-bong': { rong: 420, cao: 256, khung: 25, fps: 8, qua: false },
 };
 // Ảnh nào không tải được (mất mạng mà bộ nhớ đệm thiếu tệp, máy cũ không đọc WebP) thì lùi về emoji như trước ngày 28/12/2026.
 // Không có đường lui này thì Phaser vẽ cùng một ô vuông cho mọi món: người chơi không phân biệt được nông sản với gỗ trôi.
-const EMOJI = { 'huong-cheo-xuong': '🛶', 'ghe-hang-bong': '⛵', dua: '🥥', chuoi: '🍌', 'dua-hau': '🍉', xoai: '🥭', khom: '🍍', lua: '🌾', 'go-troi': '🪵' };
+const EMOJI = { 'huong-cheo-xuong': '🛶', 'ghe-trai-cay': '⛵', 'banh-mi': '🥖', dua: '🥥', chuoi: '🍌', 'dua-hau': '🍉', xoai: '🥭', khom: '🍍', lua: '🌾', 'go-troi': '🪵' };
 // đặt ảnh theo bề ngang mong muốn (px trong khung 480×720), giữ tỉ lệ
 function hinh(scene, x, y, ten, rong) {
   if (!scene.textures.exists(ten)) return scene.add.text(x, y, EMOJI[ten], { fontSize: `${Math.round(Math.min(rong, 84) * 0.8)}px` }).setOrigin(0.5);
@@ -207,7 +207,7 @@ class ManMoDau extends Phaser.Scene {
     // bảng điểm của từng món: ảnh món hàng đứng cạnh số điểm
     hangHinhChu(this, 392, [
       { anh: 'dua', rong: 30 }, { anh: 'chuoi', rong: 30 }, { chu: '+1  ·' },
-      { anh: 'dua-hau', rong: 30 }, { anh: 'xoai', rong: 30 }, { chu: '+2  ·' },
+      { anh: 'dua-hau', rong: 30 }, { anh: 'xoai', rong: 30 }, { anh: 'banh-mi', rong: 34 }, { chu: '+2  ·' },
       { anh: 'khom', rong: 26 }, { anh: 'lua', rong: 26 }, { chu: '+3' },
     ], kieuLuat);
     hangHinhChu(this, 428, [
@@ -244,8 +244,9 @@ class ManChoi extends Phaser.Scene {
     this.nhipTha = 950;          // ms giữa hai lần thả — rút ngắn dần
     this.tocDoRoi = 150;
 
-    // ghe hàng bông chạy ngang phía trên
-    this.ghe = hinhDong(this, W / 2, 108, 'ghe-hang-bong', 210);
+    // ghe trái cây chạy ngang phía trên; ảnh tĩnh nên cho nó dập dềnh nhẹ, trừ khi người chơi chọn «giảm chuyển động»
+    this.ghe = hinh(this, W / 2, 108, 'ghe-trai-cay', 210);
+    if (!GIAM_CHUYEN_DONG) this.tweens.add({ targets: this.ghe, y: 112, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.gheHuong = 1;
 
     // xuồng của người chơi: vùng hứng là một thân vô hình, hình vẽ đi theo nó

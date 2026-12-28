@@ -6,7 +6,7 @@ xuồng ba lá hứng cho đầy khoang trước khi tan chợ.
 
 ## Cách chơi
 - **⬅️ ➡️ phím mũi tên** hoặc **rê / chạm màn hình** để chèo xuồng.
-- Hứng nông sản: dừa, chuối **+1** · dưa hấu, xoài **+2** · khóm, lúa **+3**.
+- Hứng hàng: dừa, chuối **+1** · dưa hấu, xoài, bánh mì **+2** · khóm, lúa **+3**.
 - Né gỗ trôi: **−5 điểm** và rung màn hình.
 - Phiên chợ dài **90 giây**; chợ càng về trưa ghe thả càng dặt dìu, hàng rơi càng nhanh.
 - Kỷ lục lưu trong trình duyệt (`localStorage`).
@@ -19,13 +19,11 @@ xuồng ba lá hứng cho đầy khoang trước khi tan chợ.
 - Đồ hoạ, ảnh WebP nền trong suốt trong `assets/`:
   - Xuồng người chơi (`huong-cheo-xuong.webp`, 21 khung): tờ tranh động Hương chèo xuồng, lấy từ
     `assets/img/tranh-dong/huong-cheo-thuyen-v3.webp` của kho Je-mappelle-Huong.
-  - Ghe thả hàng (`ghe-hang-bong.webp`, 25 khung): tờ tranh động ghe hàng bông có cô Hương và thầy Tú, lấy từ
-    `assets/character/tranh-dong/huong-tu-ghe-cheo-v2.webp` của kho BizOn. Kho BizOn thuộc bản quyền chung của
-    Đỗ Thùy Hương và Phan Anh Tú, và nhân vật thầy Tú là của kho ấy; tệp này vì thế không nằm trong phần bản quyền
-    riêng của kho này.
-  - Phần hình của cả hai tờ do **Google Gemini** sinh ra từ nhân vật đất sét (tách nền bằng mã); ghi nhận gốc nằm ở
-    `THIRD-PARTY.md` và `assets/models/SOURCES.md` của hai kho nguồn. Ở đây chỉ xếp lại lưới khung (5 và 4 cột thay vì
-    8) cho mỗi cạnh ảnh không quá 2048 px, rồi nén lại WebP chất lượng 90.
+    Phần hình do **Google Gemini** sinh ra từ nhân vật đất sét của tác giả (tách nền bằng mã); ghi nhận gốc nằm ở
+    `THIRD-PARTY.md` của kho ấy. Ở đây chỉ xếp lại lưới khung (5 cột thay vì 8) cho mỗi cạnh ảnh không quá 2048 px,
+    rồi nén lại WebP chất lượng 90.
+  - Ghe thả hàng (`ghe-trai-cay.webp`) và ổ bánh mì (`banh-mi.webp`): ảnh tượng đất sét do tác giả tạo bằng mô hình
+    tạo ảnh từ lời nhắc, trên nền xanh lá (28/12/2026). Ở đây tách nền bằng mã, cắt sát và thu nhỏ.
   - Sáu món nông sản và khúc gỗ trôi do mã vẽ: dựng bằng three.js rồi chụp lại bằng `../tools/ve-cho-noi-dat-set.html`,
     không qua mô hình tạo ảnh.
   - Nền sông phù sa vẫn vẽ bằng `Graphics`; biểu tượng trong chữ (🧺 ⏱ 🏆 🌴…) vẫn là emoji.
