@@ -1,6 +1,6 @@
 # Sa bàn đất sét — nguồn dựng ảnh bìa
 
-Hai ảnh bìa trên trang cổng được chụp từ sa bàn 3D dựng bằng mã (three.js có sẵn trong
+Ảnh bìa Bắc Hải Đảo trên trang cổng được chụp từ sa bàn 3D dựng bằng mã (three.js có sẵn trong
 `lib/`), không dùng mô hình, ảnh hay dịch vụ tạo ảnh bên ngoài:
 
 | Ảnh | Cảnh | Lệnh mở |
@@ -11,5 +11,10 @@ Hai ảnh bìa trên trang cổng được chụp từ sa bàn 3D dựng bằng 
 Cách dựng lại: mở `sa-ban.html` trong trình duyệt ở khung 1600 × 1000, chụp màn hình thành
 PNG, rồi chạy `python3 hau-ky.py <ảnh.png> <ảnh.webp> <đầu dải nét> <cuối dải nét>` để thêm
 hiệu ứng mô hình thu nhỏ (mờ trên dưới, tối nhẹ bốn góc) và xuất WebP 1200 × 750.
+Từ 28/12/2026 trang cổng không còn dùng `cho-noi-v2.webp`: ảnh bìa Chợ Nổi nay là
+`assets/portal/cho-noi-v3.webp`, ghép từ chính các tượng đất sét đang dùng trong game (ghe trái
+cây, khóm, xoài, chuối, gỗ trôi, Hương chèo xuồng) trên nền sông vẽ bằng Pillow, cho bìa và
+game cùng một hình. Tệp `cho-noi-v2.webp` và cảnh `?canh=cho-noi` giữ lại làm tư liệu.
+
 Ảnh chụp màn hình game cũ (`bac-hai-dao-3d.webp`, `cho-noi.webp`) vẫn giữ nguyên và còn
 dùng ở thư viện ảnh của trang giới thiệu.
