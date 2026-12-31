@@ -1,7 +1,7 @@
 /* ThuyHuong Digital — service worker
    Cache-first cho toàn bộ cổng game: cài một lần, chơi ngoại tuyến. */
 'use strict';
-const VERSION = 'thd-v90';
+const VERSION = 'thd-v91';
 const SHELL = [
   './',
   './index.html',
@@ -39,6 +39,8 @@ const SHELL = [
   './assets/portal/gfx.js',
   './assets/portal/gallery.js',
   './assets/portal/tuyet-roi.js',
+  './assets/portal/phao-hoa.js',
+  './assets/portal/huong-be-mui-don-xuan-2027-v1.webp',
   './assets/nhac/nguoi-trao-ta-chan-troi.webp',
   './assets/nhac/trong-toi-co-mot-nuoc-nam.webp',
   './assets/portal/van-don-cho-dem.webp',
